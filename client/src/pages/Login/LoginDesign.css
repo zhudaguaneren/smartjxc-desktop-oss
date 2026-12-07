@@ -1,0 +1,1261 @@
+/* 用户确认的设计重排方案；仅作用于员工登录页。 */
+.staff-login.login-page {
+  --surface: #fbfcfe;
+  --ink: #142b43;
+  --muted: #536579;
+  --field-border: #8092a4;
+  --accent: #0b3b77;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  grid-template-columns: minmax(0, 1fr) clamp(400px, 29.5vw, 600px);
+}
+.staff-login.login-page .brand-panel {
+  min-height: 720px;
+}
+.staff-login.login-page .brand-lockup {
+  left: 6.4%;
+  top: 6%;
+  gap: 16px;
+}
+.staff-login.login-page .brand-wordmark strong {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.staff-login.login-page .brand-wordmark span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c2d2df;
+}
+.staff-login.login-page .hero-copy {
+  left: 6.4%;
+  top: 22%;
+  width: auto;
+  max-width: 86%;
+  transform: none;
+  text-align: left;
+  animation: staff-login-crafted-enter 280ms var(--ease-out) both;
+  animation-delay: 60ms;
+}
+.staff-login.login-page .hero-copy h1 {
+  font-size: clamp(52px, 4.75vw, 88px);
+  line-height: 1.22;
+  font-weight: 650;
+  letter-spacing: -1.8px;
+}
+.staff-login.login-page .hero-copy p {
+  font-size: clamp(17px, 1.32vw, 23px);
+  line-height: 1.8;
+  margin-top: 26px;
+  color: #c8d8e5;
+}
+.staff-login.login-page .hero-art,
+.staff-login.login-page .business-scene {
+  left: auto;
+  right: 3.5%;
+  top: 57%;
+  width: min(68%, 1080px);
+  height: auto;
+  aspect-ratio: 1156/1361;
+  transform: translateY(-50%);
+}
+.staff-login.login-page .hero-art {
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 39%,
+      #000 47%,
+      #000 74%,
+      transparent 84%
+    ),
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.staff-login.login-page .hero-art > img:first-child {
+  filter: brightness(0.9) saturate(0.84);
+  animation: staff-login-crafted-fade 280ms ease-out backwards;
+}
+.staff-login.login-page .hero-art img {
+  transition: filter 200ms ease-out;
+}
+.staff-login.login-page.is-focused .hero-art > img:first-child {
+  filter: brightness(0.78) saturate(0.78);
+}
+.staff-login.login-page .hero-art .node-illumination {
+  filter: brightness(1.05) saturate(0.95);
+}
+.staff-login.login-page .hero-art .ai-core-light,
+.staff-login.login-page .hero-art .ai-result-light {
+  filter: brightness(1.12) saturate(1);
+}
+.staff-login.login-page .business-node .node-name {
+  font-size: 17px;
+  letter-spacing: 1px;
+  transition: color 160ms ease-out;
+}
+.staff-login.login-page .business-node:hover .node-name,
+.staff-login.login-page .business-node:focus-visible .node-name,
+.staff-login.login-page .business-node.selected .node-name {
+  transform: none;
+  text-shadow: none;
+  color: #cfecf5;
+}
+.staff-login.login-page .hero-footer {
+  font-size: 11px;
+  color: #b7ccdc;
+  bottom: 4%;
+}
+.staff-login.login-page .motion-control {
+  font-size: 12px;
+  min-height: 40px;
+  color: #b7ccdc;
+}
+.staff-login.login-page .form-panel {
+  background: var(--surface);
+  padding: 90px clamp(32px, 3.2vw, 68px);
+  min-height: 720px;
+}
+.staff-login.login-page .form-content {
+  max-width: 460px;
+  top: 0;
+  animation-duration: 250ms;
+}
+.staff-login.login-page .form-heading {
+  margin-bottom: 36px;
+}
+.staff-login.login-page .form-heading h2 {
+  font-size: clamp(32px, 2.55vw, 42px);
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.6px;
+}
+.staff-login.login-page .form-heading p {
+  font-size: 17px;
+  color: var(--muted);
+}
+.staff-login.login-page .ant-form-item .ant-form-item-label > label {
+  font-size: 16px;
+  color: var(--ink);
+}
+.staff-login.login-page .ant-input-affix-wrapper {
+  height: 56px;
+  border-color: var(--field-border);
+  border-radius: 6px;
+}
+.staff-login.login-page .ant-input-affix-wrapper .ant-input {
+  font-size: 16px;
+}
+.staff-login.login-page .ant-input-affix-wrapper .ant-input::placeholder {
+  color: #64778a;
+}
+.staff-login.login-page .ant-input-prefix,
+.staff-login.login-page .ant-input-password-icon {
+  font-size: 18px;
+  color: #64778a;
+}
+.staff-login.login-page .login-button {
+  height: 58px;
+  background: var(--accent);
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 17px;
+  transition:
+    background 180ms ease-out,
+    transform 140ms var(--ease-out);
+}
+.staff-login.login-page .login-button:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+.staff-login.login-page button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.staff-login.login-page .business-node:active {
+  transform: translate(-50%, 0) scale(0.97);
+}
+.staff-login.login-page .ant-input-affix-wrapper {
+  transition:
+    border-color 160ms ease-out,
+    box-shadow 180ms ease-out;
+}
+.staff-login.login-page .ant-input-prefix {
+  transition: color 160ms ease-out;
+  transform: none;
+}
+.staff-login.login-page .help-copy,
+.staff-login.login-page .help-copy button {
+  font-size: 12px;
+  color: var(--muted);
+}
+.staff-login.login-page .business-scene {
+  container-type: size;
+}
+.staff-login.login-page .flow-signal,
+.staff-login.login-page .ai-signal {
+  left: 0;
+  top: 0;
+  transition: opacity 160ms ease-out;
+}
+.staff-login.login-page .flow-signal {
+  animation-name: staff-login-crafted-signal-travel;
+}
+.staff-login.login-page .ai-signal-0 {
+  animation-name: staff-login-crafted-ai-exchange-0;
+}
+.staff-login.login-page .ai-signal-1 {
+  animation-name: staff-login-crafted-ai-exchange-1;
+}
+.staff-login.login-page .ai-signal-2 {
+  animation-name: staff-login-crafted-ai-exchange-2;
+}
+.staff-login.login-page .ai-signal-3 {
+  animation-name: staff-login-crafted-ai-exchange-3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .staff-login.login-page .login-button:hover:not(:disabled) {
+    background: #154d8c;
+  }
+  .staff-login.login-page .ant-input-affix-wrapper:hover {
+    border-color: #597893;
+  }
+  .staff-login.login-page .business-node:hover .node-name {
+    color: #fff;
+  }
+}
+@media (hover: none) {
+  .staff-login.login-page
+    .ant-input-affix-wrapper:focus-within
+    .ant-input-prefix {
+    transform: none;
+  }
+  .staff-login.login-page .login-button:hover .button-arrow {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes staff-login-crafted-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 1900px) {
+  .staff-login.login-page .hero-art,
+  .staff-login.login-page .business-scene {
+    right: 5.5%;
+    width: min(65%, 1080px);
+  }
+}
+@media (max-width: 1450px) and (min-width: 1001px) {
+  .staff-login.login-page .hero-art,
+  .staff-login.login-page .business-scene {
+    width: 88%;
+    right: 6%;
+    top: 59%;
+  }
+  .staff-login.login-page .hero-copy h1 {
+    font-size: clamp(48px, 4.4vw, 64px);
+  }
+  .staff-login.login-page .hero-copy {
+    top: 20%;
+  }
+  .staff-login.login-page .hero-copy p {
+    font-size: 17px;
+  }
+}
+@media (max-height: 790px) and (min-width: 1001px) {
+  .staff-login.login-page .brand-panel,
+  .staff-login.login-page .form-panel {
+    min-height: 650px;
+  }
+  .staff-login.login-page .hero-copy {
+    top: 20%;
+  }
+  .staff-login.login-page .hero-copy h1 {
+    font-size: clamp(44px, 4.1vw, 62px);
+  }
+  .staff-login.login-page .hero-copy p {
+    font-size: 16px;
+    margin-top: 18px;
+  }
+  .staff-login.login-page .hero-art,
+  .staff-login.login-page .business-scene {
+    top: 57%;
+  }
+  .staff-login.login-page .form-panel {
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+  .staff-login.login-page .form-heading {
+    margin-bottom: 24px;
+  }
+  .staff-login.login-page .form-heading h2 {
+    font-size: 32px;
+  }
+  .staff-login.login-page .ant-input-affix-wrapper {
+    height: 48px;
+  }
+  .staff-login.login-page .login-button {
+    height: 50px;
+  }
+  .staff-login.login-page .help-copy {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .staff-login.login-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .staff-login.login-page .brand-panel {
+    height: 670px;
+    min-height: 670px;
+  }
+  .staff-login.login-page .brand-lockup {
+    top: 32px;
+    left: 7%;
+  }
+  .staff-login.login-page .hero-copy {
+    top: 142px;
+    left: 7%;
+  }
+  .staff-login.login-page .hero-copy h1 {
+    font-size: 52px;
+  }
+  .staff-login.login-page .hero-copy p {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+  .staff-login.login-page .hero-art,
+  .staff-login.login-page .business-scene {
+    width: min(76%, 620px);
+    right: 5%;
+    left: auto;
+    top: 380px;
+    transform: translateY(-50%);
+  }
+  .staff-login.login-page .form-panel {
+    min-height: 0;
+    padding: 84px 40px 78px;
+  }
+  .staff-login.login-page .form-content {
+    margin: 0 auto;
+  }
+  .staff-login.login-page .business-node .node-name {
+    font-size: 14px;
+  }
+  .staff-login.login-page .hero-footer {
+    display: flex;
+    bottom: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .staff-login.login-page .brand-panel {
+    height: 530px;
+    min-height: 530px;
+  }
+  .staff-login.login-page .brand-lockup {
+    top: 24px;
+    left: 26px;
+  }
+  .staff-login.login-page .brand-wordmark strong {
+    font-size: 20px;
+  }
+  .staff-login.login-page .brand-wordmark span {
+    font-size: 8px;
+  }
+  .staff-login.login-page .hero-copy {
+    top: 118px;
+    left: 28px;
+    max-width: calc(100% - 50px);
+  }
+  .staff-login.login-page .hero-copy h1 {
+    font-size: clamp(30px, 8.7vw, 42px);
+    letter-spacing: -0.8px;
+  }
+  .staff-login.login-page .hero-copy p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 16px;
+  }
+  .staff-login.login-page .hero-art,
+  .staff-login.login-page .business-scene {
+    width: 100%;
+    right: 0;
+    top: 337px;
+  }
+  .staff-login.login-page .business-node {
+    min-width: 58px;
+  }
+  .staff-login.login-page .business-node .node-name {
+    font-size: 12px;
+  }
+  .staff-login.login-page .form-panel {
+    padding: 40px 26px 78px;
+  }
+  .staff-login.login-page .form-heading h2 {
+    font-size: 29px;
+  }
+  .staff-login.login-page .form-heading p {
+    font-size: 15px;
+  }
+  .staff-login.login-page .hero-footer > span {
+    display: none;
+  }
+  .staff-login.login-page .hero-footer {
+    justify-content: flex-end;
+    bottom: 5px;
+    right: 16px;
+  }
+  .staff-login.login-page .form-content {
+    max-width: 440px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-login.login-page .enter,
+  .staff-login.login-page .hero-copy {
+    animation: staff-login-crafted-fade 150ms ease-out both;
+  }
+  .staff-login.login-page button,
+  .staff-login.login-page .node-name {
+    transition: none;
+  }
+  .staff-login.login-page button:active {
+    transform: none;
+  }
+  .staff-login.login-page .business-node:active {
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes staff-login-crafted-signal-travel {
+  0%,
+  3% {
+    transform: translate3d(14.5cqw, 67.5cqh, 0) translate(-50%, -50%);
+    opacity: 0;
+  }
+  5% {
+    transform: translate3d(18cqw, 67.8cqh, 0) translate(-50%, -50%);
+    opacity: 0.8;
+  }
+  12% {
+    transform: translate3d(23cqw, 68.1cqh, 0) translate(-50%, -50%);
+  }
+  18% {
+    transform: translate3d(27cqw, 69.6cqh, 0) translate(-50%, -50%);
+  }
+  25% {
+    transform: translate3d(32cqw, 71.6cqh, 0) translate(-50%, -50%);
+  }
+  30% {
+    transform: translate3d(37cqw, 72.4cqh, 0) translate(-50%, -50%);
+  }
+  38% {
+    transform: translate3d(45cqw, 72cqh, 0) translate(-50%, -50%);
+  }
+  45% {
+    transform: translate3d(49cqw, 70.6cqh, 0) translate(-50%, -50%);
+  }
+  53% {
+    transform: translate3d(55cqw, 69.8cqh, 0) translate(-50%, -50%);
+  }
+  60% {
+    transform: translate3d(62cqw, 69.5cqh, 0) translate(-50%, -50%);
+  }
+  67% {
+    transform: translate3d(69cqw, 70.2cqh, 0) translate(-50%, -50%);
+  }
+  74% {
+    transform: translate3d(76cqw, 72cqh, 0) translate(-50%, -50%);
+  }
+  81% {
+    transform: translate3d(83cqw, 73cqh, 0) translate(-50%, -50%);
+    opacity: 0.8;
+  }
+  88%,
+  100% {
+    transform: translate3d(86cqw, 72.5cqh, 0) translate(-50%, -50%);
+    opacity: 0;
+  }
+}
+@keyframes staff-login-crafted-ai-exchange-0 {
+  0% {
+    transform: translate3d(17.7cqw, 59.4cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0;
+  }
+  2% {
+    transform: translate3d(17.7cqw, 59.4cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  4% {
+    transform: translate3d(22.42cqw, 57.404cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  6% {
+    transform: translate3d(29.321cqw, 55.932cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  8% {
+    transform: translate3d(37.057cqw, 54.743cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  10% {
+    transform: translate3d(44.282cqw, 53.593cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  12% {
+    transform: translate3d(49.65cqw, 52.24cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  14% {
+    transform: translate3d(49.65cqw, 52.24cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  16% {
+    transform: translate3d(44.282cqw, 53.593cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  18% {
+    transform: translate3d(37.057cqw, 54.743cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  20% {
+    transform: translate3d(29.321cqw, 55.932cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  22% {
+    transform: translate3d(22.42cqw, 57.404cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  24% {
+    transform: translate3d(17.7cqw, 59.4cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  26% {
+    transform: translate3d(17.7cqw, 59.4cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(17.7cqw, 59.4cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0;
+  }
+}
+@keyframes staff-login-crafted-ai-exchange-1 {
+  0% {
+    transform: translate3d(38.15cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0;
+  }
+  2% {
+    transform: translate3d(38.15cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  4% {
+    transform: translate3d(39.898cqw, 59.052cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  6% {
+    transform: translate3d(42.522cqw, 56.904cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  8% {
+    transform: translate3d(45.422cqw, 55.135cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  10% {
+    transform: translate3d(47.998cqw, 53.621cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  12% {
+    transform: translate3d(49.65cqw, 52.24cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  14% {
+    transform: translate3d(49.65cqw, 52.24cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  16% {
+    transform: translate3d(47.998cqw, 53.621cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  18% {
+    transform: translate3d(45.422cqw, 55.135cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  20% {
+    transform: translate3d(42.522cqw, 56.904cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  22% {
+    transform: translate3d(39.898cqw, 59.052cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  24% {
+    transform: translate3d(38.15cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  26% {
+    transform: translate3d(38.15cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(38.15cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0;
+  }
+}
+@keyframes staff-login-crafted-ai-exchange-2 {
+  0% {
+    transform: translate3d(61.2cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0;
+  }
+  2% {
+    transform: translate3d(61.2cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  4% {
+    transform: translate3d(59.764cqw, 59.1cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  6% {
+    transform: translate3d(57.653cqw, 57.048cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  8% {
+    transform: translate3d(55.105cqw, 55.351cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  10% {
+    transform: translate3d(52.358cqw, 53.813cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  12% {
+    transform: translate3d(49.65cqw, 52.24cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  14% {
+    transform: translate3d(49.65cqw, 52.24cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  16% {
+    transform: translate3d(52.358cqw, 53.813cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  18% {
+    transform: translate3d(55.105cqw, 55.351cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  20% {
+    transform: translate3d(57.653cqw, 57.048cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  22% {
+    transform: translate3d(59.764cqw, 59.1cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  24% {
+    transform: translate3d(61.2cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  26% {
+    transform: translate3d(61.2cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(61.2cqw, 61.7cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0;
+  }
+}
+@keyframes staff-login-crafted-ai-exchange-3 {
+  0% {
+    transform: translate3d(86cqw, 64cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0;
+  }
+  2% {
+    transform: translate3d(86cqw, 64cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  4% {
+    transform: translate3d(79.853cqw, 60.335cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  6% {
+    transform: translate3d(72.586cqw, 57.79cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  8% {
+    transform: translate3d(64.756cqw, 55.901cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  10% {
+    transform: translate3d(56.925cqw, 54.206cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  12% {
+    transform: translate3d(49.65cqw, 52.24cqh, 0) translate(-50%, -50%);
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  14% {
+    transform: translate3d(49.65cqw, 52.24cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  16% {
+    transform: translate3d(56.925cqw, 54.206cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  18% {
+    transform: translate3d(64.756cqw, 55.901cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  20% {
+    transform: translate3d(72.586cqw, 57.79cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  22% {
+    transform: translate3d(79.853cqw, 60.335cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  24% {
+    transform: translate3d(86cqw, 64cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  26% {
+    transform: translate3d(86cqw, 64cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(86cqw, 64cqh, 0) translate(-50%, -50%);
+    color: #ffe3a8;
+    opacity: 0;
+  }
+}
+.staff-login.login-page .form-content {
+  animation-fill-mode: backwards;
+}
+.staff-login.login-page .button-arrow {
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out;
+}
+@media (max-height: 790px) and (min-width: 1001px) {
+  .staff-login.login-page .hero-art,
+  .staff-login.login-page .business-scene {
+    top: 54%;
+  }
+}
+@media (max-width: 1000px) {
+  .staff-login.login-page .form-content {
+    animation: none;
+  }
+}
+
+/* 真实 Ant Design 表单适配：保留验证反馈空间。 */
+.staff-login.login-page .ant-form-item {
+  margin-bottom: 30px;
+}
+.staff-login.login-page .ant-form-item .ant-form-item-label > label {
+  line-height: 20px;
+}
+.staff-login.login-page .ant-input-affix-wrapper .ant-input {
+  color: var(--ink);
+}
+.staff-login.login-page .ant-input-affix-wrapper-status-error {
+  border-color: #a83e3e;
+}
+.staff-login.login-page .ant-form-item-explain-error {
+  color: #a83e3e;
+}
+.staff-login.login-page .ant-input-affix-wrapper-focused {
+  border-color: #3b83b0;
+}
+.staff-login.login-page .login-button.ant-btn {
+  background: var(--accent);
+}
+.staff-login.login-page .login-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.staff-login.login-page .hero-copy h1 {
+  max-width: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .staff-login.login-page .login-button.ant-btn:hover:not(:disabled) {
+    background: #154d8c;
+  }
+}
+@media (max-height: 790px) and (min-width: 1001px) {
+  .staff-login.login-page .ant-form-item {
+    margin-bottom: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-login.login-page .login-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+@keyframes staff-login-crafted-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 覆盖全局 Ant 主题的 important 声明，保持确认稿的边界与按钮质感。 */
+.staff-login.login-page .ant-input-affix-wrapper {
+  border-color: var(--field-border) !important;
+  border-radius: 6px !important;
+}
+.staff-login.login-page .ant-input-affix-wrapper-focused {
+  border-color: #3b83b0 !important;
+  box-shadow: 0 0 0 3px #298ab014 !important;
+}
+.staff-login.login-page .ant-input-affix-wrapper-status-error {
+  border-color: #a83e3e !important;
+}
+.staff-login.login-page .login-button.ant-btn {
+  background: var(--accent) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .staff-login.login-page .login-button.ant-btn:hover:not(:disabled) {
+    background: #154d8c !important;
+  }
+  .staff-login.login-page
+    .ant-input-affix-wrapper:hover:not(
+      .ant-input-affix-wrapper-status-error
+    ):not(.ant-input-affix-wrapper-focused) {
+    border-color: #597893 !important;
+  }
+}
+
+/* 仓储参考画布：场景按原始比例呈现，文案随画布缩放。 */
+.staff-login.login-page {
+  grid-template-columns: minmax(0, 1fr) clamp(400px, 34.63vw, 600px);
+}
+.staff-login.login-page .warehouse-hero {
+  display: grid;
+  place-items: center;
+  background: #052c54;
+}
+.staff-login.login-page .warehouse-stage {
+  position: relative;
+  width: 100%;
+  /* 2702px 高清素材按最高 1351px 展示，保留高分屏的像素密度。 */
+  max-width: min(1351px, calc(max(100svh, 650px) * 940 / 810));
+  aspect-ratio: 940 / 810;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.staff-login.login-page .warehouse-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 940 / 810;
+  object-fit: cover;
+  user-select: none;
+  filter: saturate(0.88) brightness(0.94);
+  mask-image:
+    linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
+    linear-gradient(to bottom, transparent, #000 2%, #000 98%, transparent);
+  mask-composite: intersect;
+}
+.staff-login.login-page .warehouse-artwork {
+  position: relative;
+}
+.staff-login.login-page .warehouse-hero .brand-lockup {
+  top: 4.3%;
+  left: 5.95%;
+  gap: 1.8cqw;
+}
+.staff-login.login-page .warehouse-hero .brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+.staff-login.login-page .warehouse-hero .brand-wordmark {
+  border: 0;
+  padding: 0;
+  gap: 0.4cqw;
+}
+.staff-login.login-page .warehouse-hero .brand-wordmark strong {
+  font-size: clamp(20px, 2.85cqw, 32px);
+  font-weight: 650;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+  max-width: 60cqw;
+  overflow-wrap: anywhere;
+}
+.staff-login.login-page .warehouse-hero .brand-wordmark span {
+  font-size: clamp(11px, 1.38cqw, 16px);
+  letter-spacing: 0.5px;
+  color: #b7d2eb;
+}
+.staff-login.login-page .warehouse-hero .hero-copy {
+  top: 15.2%;
+  left: 5.95%;
+  max-width: 88%;
+  animation: none;
+  transform: none;
+}
+.staff-login.login-page .warehouse-hero .hero-copy h1 {
+  font-size: clamp(30px, 5cqw, 64px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #f5f9ff;
+}
+.staff-login.login-page .warehouse-hero .hero-copy em {
+  color: #9ee9fa;
+}
+.staff-login.login-page .warehouse-hero .hero-copy p {
+  font-size: clamp(12px, 1.7cqw, 22px);
+  line-height: 1.45;
+  margin-top: 0.7cqw;
+  letter-spacing: 0.3px;
+  color: #bad2eb;
+}
+.staff-login.login-page .warehouse-hero .hero-footer {
+  display: flex;
+  left: 5.95%;
+  right: 4%;
+  bottom: 3.5%;
+  font-size: clamp(11px, 1.65cqw, 19px);
+  letter-spacing: 0.5px;
+  color: #b3cce5;
+}
+.staff-login.login-page .warehouse-hero .hero-footer > span {
+  display: inline;
+  word-break: keep-all;
+}
+.staff-login.login-page .warehouse-hero .motion-control {
+  font-size: 11px;
+  min-height: 36px;
+  color: #b3cce5;
+}
+
+/* 宽屏独立排布图文，避免整张等比画布居中产生两条宽边。 */
+@media (min-width: 1451px) {
+  .staff-login.login-page .warehouse-stage {
+    --warehouse-gutter: clamp(40px, 3.2vw, 80px);
+    max-width: none;
+    height: 100%;
+    min-height: 720px;
+    aspect-ratio: auto;
+  }
+  .staff-login.login-page .warehouse-artwork {
+    position: absolute;
+    width: min(81.6%, calc(max(100svh, 720px) * 1.071), 1530px);
+    top: auto;
+    right: clamp(24px, 2vw, 48px);
+    bottom: clamp(56px, 7svh, 96px);
+  }
+  .staff-login.login-page .warehouse-hero .brand-lockup {
+    left: var(--warehouse-gutter);
+    top: 48px;
+    gap: 18px;
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy {
+    left: var(--warehouse-gutter);
+    top: clamp(148px, 14svh, 184px);
+    max-width: 48%;
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy h1 {
+    font-size: clamp(48px, 4.2cqw, 76px);
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy p {
+    font-size: clamp(16px, 1.65cqw, 22px);
+    margin-top: 18px;
+  }
+  .staff-login.login-page .warehouse-hero .hero-footer {
+    left: var(--warehouse-gutter);
+    right: 32px;
+    bottom: 24px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 1451px) and (max-height: 790px) {
+  .staff-login.login-page .warehouse-artwork {
+    width: min(64.6%, 648.72px);
+  }
+  .staff-login.login-page .warehouse-hero .brand-lockup {
+    top: 32px;
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy {
+    top: 140px;
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy h1 {
+    font-size: 44px;
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1000px) {
+  .staff-login.login-page .warehouse-hero {
+    height: auto;
+    min-height: 0;
+  }
+  .staff-login.login-page .warehouse-stage {
+    max-width: 780px;
+  }
+}
+@media (max-width: 600px) {
+  .staff-login.login-page .warehouse-stage {
+    display: flex;
+    flex-direction: column;
+    padding-top: 96px;
+    aspect-ratio: auto;
+  }
+  .staff-login.login-page .warehouse-artwork {
+    /* 复用素材上方的留白，正文变高时场景随之下移。 */
+    margin-top: -16cqw;
+  }
+  .staff-login.login-page .warehouse-scene {
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+  }
+  .staff-login.login-page .warehouse-hero .brand-lockup {
+    top: 20px;
+  }
+  .staff-login.login-page .warehouse-hero .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy {
+    position: relative;
+    z-index: 1;
+    order: -1;
+    top: auto;
+    left: auto;
+    max-width: none;
+    margin: 0 5.95%;
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy h1 {
+    font-size: 7.1cqw;
+  }
+  .staff-login.login-page .warehouse-hero .hero-copy p {
+    font-size: calc(clamp(12px, 2.85cqw, 16px) * var(--app-font-scale, 1));
+    margin-top: 8px;
+  }
+  .staff-login.login-page .warehouse-hero .hero-footer {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0 4% 0 5.95%;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    justify-content: space-between;
+    font-size: calc(12px * var(--app-font-scale, 1));
+  }
+  .staff-login.login-page .warehouse-hero .motion-control {
+    min-width: 44px;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 8px 4px;
+    font-size: calc(12px * var(--app-font-scale, 1));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-login.login-page .warehouse-scene {
+    animation: none;
+  }
+}
+
+/* 动画仅覆盖业务场景；背景、仓库主体及文字保持固定和清晰。 */
+.staff-login.login-page .warehouse-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+/* 光轨持续流动，货箱与屏幕各自缓动，避免长时间没有可见变化。 */
+.staff-login.login-page .warehouse-route {
+  fill: none;
+  stroke: #d6ffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 7 93;
+  filter: drop-shadow(0 0 3px #64dcef);
+  animation: staff-login-route-flow 6s linear infinite;
+}
+.staff-login.login-page .warehouse-route-settlement {
+  animation-delay: -3s;
+  animation-duration: 7s;
+}
+.staff-login.login-page .warehouse-route-delivery {
+  animation-delay: -2s;
+  animation-duration: 5s;
+}
+.staff-login.login-page .warehouse-parcel {
+  animation: staff-login-parcel-delivery 6s linear -2s infinite;
+}
+.staff-login.login-page .warehouse-robot-glow {
+  filter: brightness(1.45) drop-shadow(0 0 4px #6ee8ff);
+  animation: staff-login-robot-signal 4.8s ease-in-out -1.2s infinite;
+}
+.staff-login.login-page .warehouse-stock-light {
+  filter: brightness(1.6);
+  animation: staff-login-stock-light 6s ease-in-out -3s infinite;
+}
+.staff-login.login-page .warehouse-stock-sweep {
+  animation: staff-login-stock-scan 6s linear -3s infinite;
+}
+/* 单据只强调原有条目；货叉、货箱共用升降，车厢反光沿停靠车辆扫过。 */
+.staff-login.login-page .warehouse-document-row,
+.staff-login.login-page .warehouse-document-check {
+  fill: none;
+  stroke: #169bd8;
+  stroke-width: 3.2;
+  stroke-linecap: square;
+  stroke-dasharray: 100;
+  animation: staff-login-document-feedback 8s ease-in-out infinite;
+  animation-delay: var(--document-delay);
+}
+.staff-login.login-page .warehouse-document-check {
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.staff-login.login-page .warehouse-forklift-load {
+  animation: staff-login-forklift-lift 6s ease-in-out -1s infinite;
+}
+.staff-login.login-page .warehouse-forklift-tines {
+  fill: none;
+  stroke: #7b8590;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.staff-login.login-page .warehouse-truck-reflection {
+  animation: staff-login-truck-reflection 7s ease-in-out -2s infinite;
+}
+.staff-login.login-page .warehouse-truck-headlights {
+  fill: none;
+  stroke: #e5f7ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px #b9eaff);
+  animation: staff-login-truck-lights 7s ease-in-out -2s infinite;
+}
+.staff-login.login-page.motion-paused .warehouse-motion *,
+.staff-login.login-page.is-focused .warehouse-motion * {
+  animation-play-state: paused;
+}
+@keyframes staff-login-route-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes staff-login-parcel-delivery {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10%, 74% { opacity: 1; }
+  92%, 100% { transform: translate(85px, -43px); opacity: 0; }
+}
+@keyframes staff-login-robot-signal {
+  0%, 100% { opacity: 0.05; }
+  50% { opacity: 0.8; }
+}
+@keyframes staff-login-stock-scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(120px); }
+}
+@keyframes staff-login-stock-light {
+  0%, 100% { opacity: 0; }
+  15%, 80% { opacity: 0.75; }
+}
+@keyframes staff-login-document-feedback {
+  0%, 6% { stroke-dashoffset: 100; opacity: 0; }
+  12% { opacity: 0.85; }
+  26%, 44% { stroke-dashoffset: 0; opacity: 0.85; }
+  58%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes staff-login-forklift-lift {
+  0%, 15%, 100% { transform: translateY(0); }
+  40%, 62% { transform: translateY(-8px); }
+  87% { transform: translateY(0); }
+}
+@keyframes staff-login-truck-reflection {
+  0%, 12% { transform: translateX(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  60% { transform: translateX(175px); opacity: 0.7; }
+  70%, 100% { transform: translateX(190px); opacity: 0; }
+}
+@keyframes staff-login-truck-lights {
+  0%, 12%, 80%, 100% { opacity: 0.1; }
+  32%, 60% { opacity: 0.9; }
+}
+@media (max-width: 600px) {
+  .staff-login.login-page .warehouse-route {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.25;
+  }
+}
+:root[data-reduce-motion="reduce"] .staff-login.login-page .warehouse-motion {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-login.login-page .warehouse-motion { display: none; }
+}

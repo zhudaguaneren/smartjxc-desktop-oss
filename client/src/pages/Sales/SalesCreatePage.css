@@ -1,0 +1,64 @@
+.ant-btn.sales-advance-import-button {
+  height: 40px;
+  padding: 0 16px 0 10px;
+  gap: 9px;
+  font-weight: 600;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* 保留全局按钮主题，仅强调先送货带入入口。 */
+.ant-btn.sales-advance-import-button:not(:disabled) {
+  color: var(--management-soft-primary-text) !important;
+  background: var(--management-soft-primary-gradient) !important;
+  border-color: #91b9ea !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 2px 4px rgb(0 58 140 / 12%);
+}
+
+.ant-btn.sales-advance-import-button .ant-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--primary-gradient);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%);
+  font-size: 15px;
+}
+
+.ant-btn.sales-advance-import-button:not(:disabled):hover {
+  color: var(--primary-color) !important;
+  background: linear-gradient(135deg, #e4f0ff 0%, #c6e0ff 100%) !important;
+  border-color: #4b8bd5 !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 3px 8px rgb(0 58 140 / 18%);
+}
+
+.ant-btn.sales-advance-import-button:not(:disabled):active {
+  background: #d0e4ff !important;
+  box-shadow: inset 0 1px 3px rgb(0 58 140 / 12%);
+}
+
+.ant-btn.sales-advance-import-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.ant-btn.sales-advance-import-button:disabled {
+  color: var(--text-tertiary) !important;
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-normal) !important;
+  box-shadow: none;
+}
+
+.ant-btn.sales-advance-import-button:disabled .ant-btn-icon {
+  color: var(--text-tertiary);
+  background: var(--border-normal);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ant-btn.sales-advance-import-button {
+    transition: none;
+  }
+}

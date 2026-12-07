@@ -1,0 +1,8 @@
+{
+  "productName": "SmartJXC 单机版",
+  "version": "2.0.1",
+  "channel": "开源版",
+  "appId": "com.smartjxc.desktop",
+  "dataDirectoryName": "SmartJXC",
+  "iconSource": "client/public/about-visuals/brand-logo.svg"
+}

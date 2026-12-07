@@ -1,0 +1,273 @@
+/* ========================================
+   打印预览组件样式
+   Print Preview Component Styles
+   ======================================== */
+
+.print-preview-container {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.preview-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.preview-icon {
+    font-size: 18px;
+}
+
+.preview-info {
+    display: flex;
+    gap: 8px;
+}
+
+.info-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.paper-badge {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    color: #1d4ed8;
+}
+
+.font-badge {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #15803d;
+}
+
+.preview-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background:
+        linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+        linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    min-height: 300px;
+    overflow: hidden;
+}
+
+.preview-paper {
+    background: #fff;
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.06),
+        0 8px 24px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.preview-paper:hover {
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        0 12px 32px rgba(0, 0, 0, 0.12),
+        0 0 0 1px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+/* 公司信息头部 */
+.preview-company-header {
+    text-align: center;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.company-name {
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.company-icon {
+    color: #3b82f6;
+}
+
+.company-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.85em;
+    color: #64748b;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.detail-item .anticon {
+    font-size: 0.9em;
+    color: #94a3b8;
+}
+
+/* 单据标题 */
+.preview-doc-title {
+    text-align: center;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 8px 0;
+    letter-spacing: 0.05em;
+}
+
+/* 订单信息 */
+.preview-order-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #475569;
+    margin-bottom: 4px;
+    padding: 4px 0;
+}
+
+.preview-customer {
+    font-size: 0.9em;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+/* 商品表格 */
+.preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    margin-bottom: 8px;
+}
+
+.preview-table th,
+.preview-table td {
+    border: 1px solid #e2e8f0;
+    padding: 4px 6px;
+    text-align: left;
+}
+
+.preview-table th {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.9em;
+}
+
+.preview-table td {
+    color: #475569;
+}
+
+.preview-table tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+.preview-table .total-label {
+    text-align: right;
+    font-weight: 600;
+    color: #334155;
+}
+
+.preview-table .total-amount {
+    font-weight: 700;
+    color: #dc2626;
+}
+
+/* 页脚信息 - 与实际打印格式一致 */
+.preview-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #999;
+    font-size: 0.8em;
+    color: #444;
+    text-align: left;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    /* 保持换行格式 */
+    word-wrap: break-word;
+}
+
+.preview-page-footer {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.7em;
+    color: #94a3b8;
+}
+
+/* 提示文字 */
+.preview-hint {
+    display: block;
+    text-align: center;
+    font-size: 12px !important;
+}
+
+/* 动画效果 */
+@keyframes preview-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.preview-paper {
+    animation: preview-fade-in 0.3s ease-out;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .print-preview-container {
+        padding: 16px;
+    }
+
+    .preview-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .preview-wrapper {
+        padding: 16px;
+        min-height: 250px;
+    }
+
+    .preview-paper {
+        transform: scale(0.9);
+    }
+}

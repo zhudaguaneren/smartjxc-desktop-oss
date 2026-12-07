@@ -1,0 +1,105 @@
+/* 报价工作区与销售、采购保持一致，金额和状态沿用现有业务语义。 */
+.refined-module-quotes .quote-workspace { padding-top: 8px; }
+.quote-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
+.quote-heading > .ant-btn { flex-shrink: 0; }
+.refined-module-quotes .quote-heading .management-page-heading { margin-bottom: 0; }
+.quote-workspace .quote-summary-strip { margin-bottom: 24px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); overflow: hidden; }
+.quote-summary-strip > .ant-col:not(:last-child) { border-right: 1px solid var(--refined-line); }
+.refined-module-quotes .quote-summary-strip .management-metric { height: 100%; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.quote-register { min-width: 0; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.refined-module-quotes .quote-register .quote-filters { margin: 0; padding: 18px 20px 0; border: 0; border-bottom: 1px solid var(--refined-line); border-radius: var(--refined-radius) var(--refined-radius) 0 0; box-shadow: none; }
+.refined-module-quotes .quote-register .management-table-panel { border: 0; border-radius: 0 0 var(--refined-radius) var(--refined-radius); box-shadow: none; }
+.quote-workspace .management-amount { font-family: inherit; font-weight: 600; }
+
+.quote-detail-page,
+.quote-create-page { min-width: 0; padding: 0; font-variant-numeric: tabular-nums; }
+.management-unified-theme .refined-module-quotes .quote-detail-shell.ant-card,
+.management-unified-theme .refined-module-quotes .quote-create-page.ant-card { background: transparent; border: 0 !important; box-shadow: none !important; }
+.refined-module-quotes .quote-detail-shell > .ant-card-head,
+.refined-module-quotes .quote-create-page > .ant-card-head { padding: 4px 0 24px; border: 0; border-bottom: 0 !important; background: transparent; }
+.refined-module-quotes .quote-detail-shell > .ant-card-body,
+.refined-module-quotes .quote-create-page > .ant-card-body { padding: 0; }
+.quote-detail-shell > .ant-card-head .ant-card-head-wrapper { align-items: flex-start; gap: 20px; }
+.quote-detail-shell > .ant-card-head .ant-card-head-title,
+.quote-create-page > .ant-card-head .ant-card-head-title { white-space: normal; overflow: visible; }
+.quote-detail-shell > .ant-card-head .ant-card-extra { max-width: 60%; }
+.quote-detail-heading { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.quote-detail-back { margin-left: -8px; flex-shrink: 0; color: var(--refined-muted); }
+.quote-detail-identity { min-width: 0; }
+.quote-detail-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.quote-detail-title-row h1,
+.quote-create-heading h1 { margin: 0; color: var(--refined-text); font-size: calc(22px * var(--app-font-scale, 1)); line-height: 1.45; font-weight: 600; letter-spacing: -.02em; }
+.quote-detail-title-row .ant-tag { margin-inline-end: 0; }
+.quote-number { display: block; margin-top: 5px; color: var(--refined-muted); font-size: calc(13px * var(--app-font-scale, 1)); font-weight: 400; overflow-wrap: anywhere; }
+.quote-detail-actions { justify-content: flex-end; }
+.quote-detail-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 20px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.quote-detail-overview-item { min-width: 0; padding: 22px 24px; }
+.quote-detail-overview-item + .quote-detail-overview-item { border-left: 1px solid var(--refined-line); }
+.quote-overview-label { display: block; margin-bottom: 10px; color: var(--refined-muted); font-size: calc(13px * var(--app-font-scale, 1)); }
+.quote-overview-value { display: block; color: var(--refined-text); font-size: calc(25px * var(--app-font-scale, 1)); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.quote-overview-value small { font-size: calc(14px * var(--app-font-scale, 1)); font-weight: 400; }
+.quote-overview-value small:first-child { margin-right: 4px; }
+.quote-overview-date { font-size: calc(22px * var(--app-font-scale, 1)); }
+.quote-overview-note { display: block; margin-top: 5px; font-size: calc(12px * var(--app-font-scale, 1)); }
+.quote-expired { color: #a2463d; }
+.quote-detail-information { margin-bottom: 20px; padding: 20px 24px 4px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.quote-detail-information h2,
+.quote-create-information h2,
+.quote-create-lines h2 { margin: 0 0 20px; color: var(--refined-text); font-size: calc(15px * var(--app-font-scale, 1)); font-weight: 600; line-height: 1.5; }
+.refined-module-quotes .quote-detail-information .ant-descriptions-item-label { padding-bottom: 5px; color: var(--refined-muted); font-size: calc(12px * var(--app-font-scale, 1)); }
+.refined-module-quotes .quote-detail-information .ant-descriptions-item-content { padding-bottom: 18px; color: var(--refined-text); overflow-wrap: anywhere; }
+.quote-detail-information .ant-descriptions-row > td,
+.quote-detail-information .ant-descriptions-row > th { padding-bottom: 0; }
+.quote-detail-information .ant-descriptions-item-content .ant-btn-link { height: auto; padding: 0; }
+.refined-module-quotes .quote-detail-items > .ant-card-head { padding: 0 24px; min-height: 58px; border-bottom-color: var(--refined-line); }
+.refined-module-quotes .quote-detail-items > .ant-card-body { padding: 16px 24px 24px; }
+.quote-detail-items .ant-table-tbody > tr > td { padding-block: 13px; vertical-align: top; }
+.quote-detail-items .ant-table-summary > tr > td { padding-block: 16px; background: var(--refined-canvas); border-top: 1px solid var(--refined-line); }
+.quote-total-amount { color: var(--refined-text); font-size: calc(16px * var(--app-font-scale, 1)); white-space: nowrap; }
+
+.quote-create-heading p { margin: 6px 0 0; color: var(--refined-muted); font-size: calc(13px * var(--app-font-scale, 1)); font-weight: 400; line-height: 1.6; }
+.quote-create-information { padding: 24px 24px 0; margin-bottom: 20px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.quote-create-lines { padding: 24px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.refined-module-quotes .quote-create-summary { margin-bottom: 20px; padding: 0 0 20px; border-bottom: 1px solid var(--refined-line); background: transparent; }
+.refined-module-quotes .quote-create-summary .ant-statistic-title { color: var(--refined-muted) !important; font-size: calc(12px * var(--app-font-scale, 1)) !important; }
+.refined-module-quotes .quote-create-summary .ant-statistic-content { font-family: inherit; font-size: calc(22px * var(--app-font-scale, 1)); font-weight: 600; overflow-wrap: anywhere; }
+.quote-create-summary .ant-statistic-content-suffix,
+.quote-create-summary .ant-statistic-content-prefix { font-size: calc(13px * var(--app-font-scale, 1)); font-weight: 400; }
+.quote-line-amount { color: var(--refined-text); white-space: nowrap; }
+.quote-create-footer { display: flex; justify-content: flex-end; margin-top: 20px; padding: 20px 0 0; border-top: 1px solid var(--refined-line); }
+.quote-create-footer .order-create-actions { justify-content: flex-end; }
+
+:root[data-contrast-mode='high'] .quote-expired { color: #8a2018; }
+
+@media (max-width: 1199px) {
+  .quote-detail-shell > .ant-card-head .ant-card-head-wrapper { flex-wrap: wrap; gap: 16px; }
+  .quote-detail-shell > .ant-card-head .ant-card-head-title { flex-basis: 100%; }
+  .quote-detail-shell > .ant-card-head .ant-card-extra { max-width: 100%; margin-inline-start: 0; }
+  .quote-detail-actions { justify-content: flex-start; }
+}
+@media (max-width: 991px) {
+  .quote-summary-strip > .ant-col:nth-child(2) { border-right: 0; }
+  .quote-summary-strip > .ant-col:nth-child(-n + 2) { border-bottom: 1px solid var(--refined-line); }
+}
+@media (max-width: 620px) {
+  .quote-heading { flex-wrap: wrap; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+  .refined-module-quotes .quote-summary-strip > .ant-col { flex: 0 0 100%; max-width: 100%; border-right: 0; }
+  .quote-summary-strip > .ant-col:not(:last-child) { border-bottom: 1px solid var(--refined-line); }
+  .refined-module-quotes .quote-register .quote-filters { padding: 16px 12px 0; }
+  .quote-detail-heading { flex-direction: column; gap: 8px; }
+  .quote-detail-title-row h1,
+  .quote-create-heading h1 { font-size: calc(20px * var(--app-font-scale, 1)); }
+  .quote-detail-actions .ant-btn,
+  .quote-detail-back { min-height: 40px; }
+  .quote-detail-overview { grid-template-columns: 1fr; }
+  .quote-detail-overview-item { padding: 16px; }
+  .quote-detail-overview-item + .quote-detail-overview-item { border-left: 0; border-top: 1px solid var(--refined-line); }
+  .quote-overview-value { font-size: calc(22px * var(--app-font-scale, 1)); }
+  .quote-detail-information { padding: 16px 16px 0; }
+  .refined-module-quotes .quote-detail-items > .ant-card-head { padding-inline: 16px; }
+  .refined-module-quotes .quote-detail-items > .ant-card-body { padding: 12px 16px 16px; }
+  .quote-create-information { padding: 16px 16px 0; }
+  .quote-create-lines { padding: 16px; }
+  .quote-create-footer .order-create-actions { gap: 10px !important; }
+  .quote-create-footer .ant-btn { max-width: 100%; height: auto; min-height: 40px; white-space: normal; }
+}

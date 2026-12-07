@@ -1,0 +1,105 @@
+/* 已确认的管理列表视觉方案；仅覆盖接入的页面，保留系统主题与无障碍偏好。 */
+.management-workspace { min-width: 0; color: var(--text-primary); }
+.management-page-heading { margin-bottom: 20px; }
+.management-page-heading h1 { margin: 0; line-height: 1.35; font-size: calc(22px * var(--app-font-scale)); font-weight: 650; letter-spacing: -.6px; }
+.management-page-heading p { margin: 7px 0 0; font-size: calc(13px * var(--app-font-scale)); color: var(--text-secondary); }
+.management-filter-panel, .management-metric, .management-table-panel { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 9px; box-shadow: 0 2px 3px #1f3b6003; }
+.management-filter-panel { padding: 16px 18px 0; margin-bottom: 18px; }
+.management-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 15px; }
+.management-filter-row .management-keyword { width: 218px; }
+.management-filter-row .management-customer-filter { width: 150px; }
+.management-filter-row .management-status-filter { width: 158px; }
+.management-filter-row .management-date-filter { width: 254px; }
+.management-filter-row .ant-input-prefix { color: var(--text-secondary); margin-right: 7px; }
+.management-workspace .management-filter-panel .ant-input-affix-wrapper,
+.management-workspace .management-filter-panel .ant-select-selector,
+.management-workspace .management-filter-panel .ant-picker,
+.management-workspace .management-filter-panel .ant-btn { min-height: calc(34px * var(--app-font-scale)); border-radius: 7px; font-size: calc(13px * var(--app-font-scale)); }
+.management-workspace .management-filter-panel .ant-btn-primary { box-shadow: none !important; }
+.management-actions-row { border-top: 1px solid var(--border-light); padding: 13px 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.management-history-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.management-history-actions .ant-select { width: 210px; }
+.management-metrics { margin-bottom: 20px; }
+.management-metric { padding: 17px 20px 15px; height: 100%; }
+.management-metric-heading { display: flex; justify-content: space-between; align-items: center; color: var(--text-secondary); font-size: calc(13px * var(--app-font-scale)); gap: 8px; }
+.management-metric-icon { font-size: calc(20px * var(--app-font-scale)); color: var(--primary-color); }
+.management-metric-success .management-metric-icon { color: var(--success-color); }
+.management-metric-teal .management-metric-icon { color: #377f85; }
+.management-metric-warning .management-metric-icon { color: var(--warning-color); }
+.management-metric-value { font-family: 'DIN Alternate', 'PingFang SC', sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: calc(clamp(21px, 1.85vw, 29px) * var(--app-font-scale)); color: var(--text-primary); margin: 10px 0 8px; letter-spacing: -.65px; overflow-wrap: anywhere; }
+.management-metric-warning .management-metric-value { color: var(--warning-color); }
+.management-metric-value small { font-size: calc(12px * var(--app-font-scale)); font-weight: 400; color: var(--text-secondary); margin-left: 7px; }
+.management-metric-note { color: var(--text-secondary); font-size: calc(12px * var(--app-font-scale)); }
+.management-table-panel { overflow: hidden; }
+.management-table-heading { padding: 17px 19px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.management-table-heading > div { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.management-table-heading h2 { margin: 0; font-size: calc(14px * var(--app-font-scale)); font-weight: 600; }
+.management-table-heading > div > span { color: var(--text-secondary); font-size: calc(12px * var(--app-font-scale)); }
+.management-workspace .management-table .ant-table { font-size: calc(13px * var(--app-font-scale)); }
+.management-workspace .management-table .ant-table-thead > tr > th { background: var(--table-header-bg) !important; color: var(--text-secondary) !important; font-size: calc(12px * var(--app-font-scale)); font-weight: 500 !important; padding: 12px !important; border-bottom-color: var(--border-light) !important; }
+.management-workspace .management-table .ant-table-tbody > tr > td { padding: 14px 12px !important; border-bottom-color: var(--border-light) !important; }
+.management-workspace .management-table .ant-table-tbody > tr:nth-child(even) > td { background: var(--bg-card) !important; }
+.management-workspace .management-table .ant-table-tbody > tr:hover > td { background: var(--table-row-hover) !important; }
+.management-workspace .management-table-compact .ant-table-tbody > tr > td { padding: 6px 12px !important; }
+.management-workspace .management-table .ant-table-cell .ant-btn { font-size: calc(13px * var(--app-font-scale)); }
+.management-workspace .management-table .ant-table-cell .ant-btn-link { height: auto; min-height: 24px; }
+.management-workspace .management-table .ant-pagination { margin: 14px 18px; align-items: center; }
+.management-workspace .management-table .ant-pagination-total-text { margin-right: auto; color: var(--text-secondary); font-size: calc(12px * var(--app-font-scale)); }
+.management-amount { font-family: 'DIN Alternate', 'PingFang SC', sans-serif; font-variant-numeric: tabular-nums; }
+.management-workspace .management-table .ant-tag { font-size: calc(12px * var(--app-font-scale)); border-radius: 4px !important; }
+.management-workspace .management-table .pill-badge { padding: 0 7px !important; }
+.management-workspace .management-table .management-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; line-height: calc(20px * var(--app-font-scale)); border: 0; font-weight: 400; color: var(--text-secondary); background: var(--bg-secondary); }
+.management-workspace .management-table .management-status-success { color: var(--success-color); background: var(--success-bg); }
+.management-workspace .management-table .management-status-warning { color: var(--warning-color); background: var(--warning-bg); }
+.management-workspace .management-table .management-status-error { color: var(--error-color); background: var(--error-bg); }
+.management-workspace .management-table .management-status-processing,
+.management-workspace .management-table .management-status-cyan { color: var(--primary-color); background: var(--primary-light); }
+.management-status-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.management-workspace .management-table .ant-table-row-cancelled > td { color: var(--text-secondary) !important; }
+.management-workspace button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .management-workspace *, .management-workspace *::before, .management-workspace *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 1200px) { .management-metric { padding: 16px; } }
+@media (max-width: 620px) {
+  .management-filter-panel { padding: 14px 12px 0; }
+  .management-filter-row .management-keyword, .management-filter-row .management-date-filter { width: 100%; }
+  .management-filter-row .management-customer-filter, .management-filter-row .management-status-filter { width: calc(50% - 5px); }
+  .management-history-actions { width: 100%; }
+  .management-history-actions .ant-select { flex: 1; min-width: 140px; width: auto; }
+  .management-metric { padding: 14px; }
+  .management-metric-value { font-size: calc(21px * var(--app-font-scale)); }
+  .management-metric-note { font-size: calc(12px * var(--app-font-scale)); }
+  .management-table-heading { padding: 14px 12px; }
+  .management-table-heading > div { gap: 7px; }
+  .management-workspace .management-table .ant-pagination { flex-wrap: wrap; gap: 6px 0; }
+}
+
+.management-metric-value, .management-metric-note { display: block; }
+.management-metric-action { width: 100%; text-align: left; font: inherit; cursor: pointer; transition: border-color 150ms, box-shadow 150ms; }
+.management-metric-action:hover { border-color: var(--primary-color); }
+.management-metric-action[aria-pressed='true'] { border-color: var(--primary-color); box-shadow: inset 0 0 0 1px var(--primary-color); }
+.management-metric-danger .management-metric-icon, .management-metric-danger .management-metric-value { color: var(--error-color); }
+.management-metric-accent .management-metric-icon { color: #687ba0; }
+.management-filter-panel-compact { padding-bottom: 0; }
+.management-stock-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.management-workspace .management-filter-row .ant-input-search { width: 250px; }
+.management-workspace .management-distribution.ant-card { box-shadow: none !important; border-radius: 9px !important; margin-bottom: 20px; }
+.management-workspace .management-distribution.ant-card:hover { box-shadow: none !important; }
+.management-distribution-item { padding: 16px; background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: 7px; }
+.management-distribution-item p { margin: 8px 0 0; color: var(--text-secondary); font-size: calc(12px * var(--app-font-scale)); }
+@media (max-width: 1200px) { .management-stock-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  /* 金额动画不可断行：随字号扩大卡片最小宽度，不缩小用户选择的字号。 */
+  .management-unified-theme .management-metrics > .ant-col {
+    flex: 1 1 max(50%, calc(160px * var(--app-font-scale) + 14px));
+    max-width: 100%;
+  }
+  .management-stock-metrics { display: flex; flex-wrap: wrap; }
+  .management-stock-metrics > .management-metric {
+    flex: 1 1 max(calc((100% - 14px) / 2), calc(160px * var(--app-font-scale)));
+  }
+  .management-workspace .management-filter-row .ant-input-search { width: 100%; }
+  .management-workspace .management-filter-row > .ant-select { width: calc(50% - 5px); }
+  .management-workspace .management-metric-value small { display: inline-block; }
+}

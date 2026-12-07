@@ -1,0 +1,5 @@
+.products-table .ant-table-cell-fix-right-first::after,
+.products-table .ant-table-cell-fix-right-last::after,
+.products-table.ant-table-wrapper .ant-table-ping-right .ant-table-container::after {
+  box-shadow: none !important;
+}

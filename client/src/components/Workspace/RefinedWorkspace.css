@@ -1,0 +1,180 @@
+/* 仅接入此容器的页面采用精修主题；旧工作台继续使用原有令牌。 */
+:root :is(.refined-workspace, .refined-summary-scope) {
+  --refined-bg: #fff;
+  --refined-canvas: #f7f8fa;
+  --refined-text: #25272c;
+  --refined-muted: #666b75;
+  --refined-line: #e7e9ed;
+  --refined-accent: #4263a5;
+  --refined-info-surface: #eef4ff;
+  --refined-info-icon: #dfe9fa;
+  --refined-info-ink: #345b96;
+  --refined-success-surface: #edf7f3;
+  --refined-success-icon: #dcefe7;
+  --refined-success-ink: #286b60;
+  --refined-warning-surface: #fff6e8;
+  --refined-warning-icon: #fae9c9;
+  --refined-warning-ink: #875e1c;
+  --refined-danger-surface: #fcf0ee;
+  --refined-danger-icon: #f8dfda;
+  --refined-danger-ink: #a1453c;
+  --refined-neutral-surface: #f1f3f8;
+  --refined-neutral-icon: #e5e9f2;
+  --refined-neutral-ink: #566178;
+  --refined-radius: 10px;
+}
+
+:root .refined-workspace {
+  min-width: 0;
+  color: var(--refined-text);
+  font-family: var(--font-family);
+  background: var(--refined-canvas);
+  border-radius: var(--refined-radius);
+}
+
+:root:not([data-contrast-mode='high']) .refined-workspace,
+:root:not([data-contrast-mode='high']) .refined-workspace .management-workspace {
+  --text-primary: var(--refined-text);
+  --text-secondary: var(--refined-muted);
+  --text-link: var(--refined-accent);
+  --primary-color: var(--refined-accent);
+  --primary-hover: #36558e;
+  --primary-light: #eff3fa;
+  --border-light: var(--refined-line);
+  --bg-card: var(--refined-bg);
+  --bg-secondary: var(--refined-canvas);
+  --table-header-bg: #fafbfc;
+  --table-row-hover: #f6f8fb;
+  --management-page-bg: var(--refined-canvas);
+  --metric-ink: var(--refined-text);
+  --metric-tint: var(--refined-bg);
+  --metric-line: var(--refined-line);
+  --metric-icon-bg: transparent;
+}
+
+:root[data-contrast-mode='high'] :is(.refined-workspace, .refined-summary-scope) {
+  --refined-text: #111;
+  --refined-muted: #333;
+  --refined-line: #737373;
+  --refined-info-surface: #fff;
+  --refined-success-surface: #fff;
+  --refined-warning-surface: #fff;
+  --refined-danger-surface: #fff;
+  --refined-neutral-surface: #fff;
+}
+
+/* 淡彩仅用于统计摘要，普通表格与表单保持白底。沿用业务 tone，不依赖卡片位置配色。 */
+:is(.refined-workspace, .refined-summary-scope) :is(.management-metric, .dashboard-kpi-card, .dashboard-metric-card, .refined-summary-stat) {
+  --summary-surface: var(--refined-info-surface);
+  --summary-icon-surface: var(--refined-info-icon);
+  --summary-ink: var(--refined-info-ink);
+}
+:is(.refined-workspace, .refined-summary-scope) :is(.management-metric-success, .management-metric-teal, .dashboard-kpi-card--emerald, .dashboard-metric-card--green, .dashboard-metric-card--cyan, .refined-summary-stat[data-summary-tone='success']) {
+  --summary-surface: var(--refined-success-surface);
+  --summary-icon-surface: var(--refined-success-icon);
+  --summary-ink: var(--refined-success-ink);
+}
+:is(.refined-workspace, .refined-summary-scope) :is(.management-metric-warning, .dashboard-kpi-card--amber, .dashboard-metric-card--amber, .refined-summary-stat[data-summary-tone='warning']) {
+  --summary-surface: var(--refined-warning-surface);
+  --summary-icon-surface: var(--refined-warning-icon);
+  --summary-ink: var(--refined-warning-ink);
+}
+:is(.refined-workspace, .refined-summary-scope) :is(.management-metric-danger, .dashboard-metric-card--red, .refined-summary-stat[data-summary-tone='danger']) {
+  --summary-surface: var(--refined-danger-surface);
+  --summary-icon-surface: var(--refined-danger-icon);
+  --summary-ink: var(--refined-danger-ink);
+}
+:is(.refined-workspace, .refined-summary-scope) :is(.management-metric-accent, .dashboard-kpi-card--violet, .dashboard-metric-card--purple, .dashboard-metric-card--indigo, .refined-summary-stat[data-summary-tone='neutral']) {
+  --summary-surface: var(--refined-neutral-surface);
+  --summary-icon-surface: var(--refined-neutral-icon);
+  --summary-ink: var(--refined-neutral-ink);
+}
+
+/* 统一覆盖各业务连续指标带的透明底；不改变它们的尺寸与排版。 */
+:root .refined-workspace .management-metric {
+  background: var(--summary-surface) !important;
+}
+:root .refined-workspace .management-metric .management-metric-icon {
+  color: var(--summary-ink) !important;
+}
+:root .refined-workspace .management-metric .management-metric-heading > span:first-child,
+:root .refined-workspace .management-metric .management-metric-note {
+  color: var(--summary-ink) !important;
+}
+:root .refined-workspace .management-metric-action:hover {
+  background: var(--summary-icon-surface) !important;
+}
+:root .refined-workspace .management-metric-action[aria-pressed='true'] {
+  background: var(--summary-icon-surface) !important;
+  outline: 2px solid var(--refined-accent);
+  outline-offset: -2px;
+}
+:root .refined-workspace .management-metric-action:focus-visible {
+  outline: 2px solid var(--refined-accent);
+  outline-offset: -4px;
+}
+
+/* 自定义摘要显式接入同一色板；独立抽屉只继承令牌，不继承工作台布局。 */
+:root :is(.management-unified-theme .refined-workspace, .refined-summary-scope) .refined-summary-stat[data-summary-tone] {
+  background: var(--summary-surface) !important;
+}
+:root :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat :is(.refined-summary-label, .refined-summary-note, .refined-summary-icon, .ant-statistic-title) {
+  color: var(--summary-ink) !important;
+}
+:root :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat .refined-summary-value {
+  color: var(--refined-text) !important;
+}
+:root :is(.management-unified-theme .refined-workspace, .refined-summary-scope) .refined-summary-stat[data-summary-tone]:is(button, [role='button']):hover,
+:root :is(.management-unified-theme .refined-workspace, .refined-summary-scope) .refined-summary-stat[data-summary-tone][aria-pressed='true'],
+:root :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat .refined-summary-action:hover,
+:root :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat .refined-summary-action[aria-pressed='true'] {
+  background: var(--summary-icon-surface) !important;
+}
+:root :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat[aria-pressed='true'],
+:root :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat .refined-summary-action[aria-pressed='true'] {
+  outline: 2px solid var(--refined-accent);
+  outline-offset: -2px;
+}
+:root :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat:focus-visible,
+:root :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat .refined-summary-action:focus-visible {
+  outline: 2px solid var(--refined-accent);
+  outline-offset: -4px;
+}
+:root[data-contrast-mode='high'] :is(.refined-workspace, .refined-summary-scope) .refined-summary-stat {
+  --summary-icon-surface: #fff;
+  --summary-ink: var(--refined-text);
+}
+
+.refined-workspace ::selection { background: #dce6f7; color: #223b69; }
+.refined-workspace input { caret-color: var(--refined-accent); }
+.refined-workspace :is(button, a, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--refined-accent);
+  outline-offset: 3px;
+}
+.refined-workspace :is(.ant-statistic-content, .management-amount, .ant-table-cell) {
+  font-variant-numeric: tabular-nums;
+}
+.refined-workspace .ant-typography-secondary { color: var(--refined-muted); }
+.management-unified-theme .refined-workspace .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled) {
+  box-shadow: none !important;
+}
+.management-unified-theme .refined-workspace :is(.management-actions-row, .floating-toolbar) .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled) {
+  color: var(--refined-text) !important;
+  background: var(--refined-bg);
+  border-color: var(--refined-line) !important;
+}
+.management-unified-theme .refined-workspace :is(.management-actions-row, .floating-toolbar) .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover {
+  color: var(--refined-accent) !important;
+  background: var(--refined-canvas);
+  border-color: var(--refined-accent) !important;
+}
+.management-unified-theme .refined-workspace .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):active {
+  background: #2e497b !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refined-workspace *, .refined-workspace *::before, .refined-workspace *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

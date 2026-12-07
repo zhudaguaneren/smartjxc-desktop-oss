@@ -1,0 +1,226 @@
+/* 后台统一视觉基础；页面差异只保留业务结构。 */
+:root:not([data-contrast-mode='high']) :is(.management-unified-theme, .management-workspace) {
+  --text-primary: #263448;
+  --text-secondary: #65748a;
+  --text-link: #285b98;
+  --primary-color: #164b91;
+  --primary-hover: #286ac0;
+  --primary-light: #edf4fc;
+  --border-light: #e3e8f0;
+  --table-header-bg: #f7f9fc;
+  --table-row-hover: #f3f7fd;
+  --success-color: #3f7958;
+  --success-bg: #eef6f0;
+  --warning-color: #916b21;
+  --warning-bg: #faf4e7;
+  --error-color: #b54242;
+  --error-bg: #fff1f0;
+}
+.management-unified-theme {
+  --management-page-bg: #f5f7fb;
+  --management-surface-bg: var(--bg-card);
+  --management-surface-strong: var(--bg-card);
+  --management-border: var(--border-light);
+  --management-border-soft: var(--border-light);
+  --primary-gradient: var(--primary-color);
+  --secondary-gradient: var(--primary-hover);
+  --management-metric-primary-gradient: #285b98;
+  --management-metric-success-gradient: #3f7958;
+  --management-metric-accent-gradient: #687ba0;
+  --management-metric-teal-gradient: #377f85;
+  --management-metric-warning-gradient: #916b21;
+  --management-metric-danger-gradient: #b54242;
+  --management-soft-primary-gradient: #edf4fc;
+  --management-soft-success-gradient: #eef6f0;
+  --management-soft-accent-gradient: #f1f3f8;
+  --management-soft-teal-gradient: #eef7f7;
+  --management-soft-warning-gradient: #faf4e7;
+  min-width: 0;
+  color: var(--text-primary);
+}
+.ant-layout-content.management-unified-theme .ant-card {
+  border: 1px solid var(--border-light) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.ant-layout-content.management-unified-theme .ant-card .ant-card-head {
+  background: var(--bg-card);
+  border-bottom-color: var(--border-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+.management-unified-theme .ant-card-hoverable:hover { border-color: var(--primary-color) !important; }
+.management-unified-theme .metric-card-gradient:hover { transform: none; }
+.management-unified-theme .metric-card-gradient::before { display: none; }
+.management-unified-theme .metric-card-value {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--text-primary);
+  font-family: 'DIN Alternate', 'PingFang SC', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.management-unified-theme .metric-card-title { font-size: 13px; }
+.ant-layout-content.management-unified-theme .floating-toolbar {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  background: var(--bg-card);
+  box-shadow: none;
+  backdrop-filter: none;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+.management-unified-theme .floating-toolbar > .ant-space { flex-wrap: wrap; min-width: 0; }
+.management-unified-theme .ant-btn:not(.ant-btn-circle) { border-radius: 8px !important; }
+.management-unified-theme .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled) {
+  background: var(--primary-color) !important;
+  box-shadow: none !important;
+}
+.management-unified-theme .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):hover { background: var(--primary-hover) !important; }
+.management-unified-theme .floating-toolbar :is(.ant-input-affix-wrapper, .ant-select-selector, .ant-picker) {
+  border-radius: 8px !important;
+}
+.management-unified-theme .ant-table-thead > tr > th {
+  background: var(--table-header-bg) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  border-bottom-color: var(--border-light) !important;
+}
+.management-unified-theme .ant-table-tbody > tr > td { border-bottom-color: var(--border-light) !important; }
+.management-unified-theme .ant-table { font-size: calc(13px * var(--app-font-scale)); }
+.management-unified-theme .ant-table-tbody > tr:hover > td { background: var(--table-row-hover) !important; }
+.management-unified-theme .ant-tabs-nav { border-radius: 7px 7px 0 0; }
+.management-unified-theme .pill-badge { border-radius: 4px !important; }
+
+/* 信息提示保持轻量底色，说明文字在默认与高对比模式下均可辨识。 */
+.management-unified-theme .ant-alert-info {
+  background: var(--primary-light);
+  border-color: var(--border-light);
+}
+.management-unified-theme .ant-alert .ant-typography-secondary {
+  color: #52647b;
+}
+:root[data-contrast-mode='high'] .management-unified-theme .ant-alert .ant-typography-secondary {
+  color: var(--text-primary);
+}
+
+/* 主数据和系统工作台沿用各自导航结构，统一表面、标题及统计层级。 */
+.management-unified-theme :is(.customers-page, .suppliers-page, .categories-page, .logs-page, .database-page, .settings-page) {
+  padding: 0;
+  min-width: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.management-unified-theme :is(.customers-panel, .suppliers-panel, .categories-panel, .logs-panel, .database-panel, .settings-workspace-nav, .settings-workspace-main, .settings-hero, .preferences-header, .preferences-group-card, .ai-workbench-hero, .ai-module-panel) {
+  min-width: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  box-shadow: none;
+  background: var(--bg-card);
+}
+.management-unified-theme :is(.customers-sidebarHero, .categories-sidebarHero, .database-sidebarHero, .logs-sidebarHero) {
+  padding: 20px;
+  background: var(--bg-card);
+  border-color: var(--border-light);
+}
+.management-unified-theme :is(.customers-sidebarHero h1, .categories-sidebarHero h1, .database-mainHeader h2, .settings-title, .logs-page__title, .preferences-header__title) {
+  color: var(--text-primary) !important;
+  font-size: calc(22px * var(--app-font-scale)) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.6px;
+}
+.management-unified-theme :is(.customers-mainHeader h2, .categories-mainHeader h2, .logs-mainHeader .ant-typography) {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+.management-unified-theme :is(.customers-statCard, .categories-statCard, .database-summaryCard, .settings-hero-stat, .database-noteCard, .logs-noteCard) {
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  background: var(--bg-card);
+  box-shadow: none;
+}
+.management-unified-theme :is(.customers-statValue, .categories-statValue, .database-summaryValue, .settings-hero-stat__value) {
+  font-family: 'DIN Alternate', 'PingFang SC', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.management-unified-theme .settings-hero-stat__value--compact { font-size: 14px; }
+.management-unified-theme :is(.customers-sidebarBadge, .categories-sidebarBadge, .settings-hero-eyebrow, .logs-sidebarBadge, .logs-page__eyebrow) {
+  border-radius: 4px;
+  color: var(--primary-color);
+  background: var(--primary-light);
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.management-unified-theme .settings-hero { padding: 20px; }
+.management-unified-theme .settings-subtitle { font-size: 13px; color: var(--text-secondary); }
+.management-unified-theme :is(.customers-main, .categories-main, .logs-main, .database-main) { padding: 18px; min-width: 0; }
+.management-unified-theme :is(.customers-workspace, .database-workspace, .logs-workspace) {
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 16px;
+}
+.management-unified-theme :is(.customers-statsGrid, .database-sidebarSummary) { padding: 16px; gap: 10px; }
+.management-unified-theme :is(.customers-statCard, .database-summaryCard) { padding: 12px; }
+@media (max-width: 1200px) {
+  .management-unified-theme :is(.customers-workspace, .database-workspace, .logs-workspace) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .ant-layout-content.management-unified-theme { margin: 12px 8px !important; padding: 12px !important; }
+  .management-unified-theme :is(.customers-main, .categories-main, .logs-main, .database-main) { padding: 12px; }
+  .management-unified-theme :is(.customers-statsGrid, .database-sidebarSummary) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ant-layout-content.management-unified-theme .floating-toolbar { padding: 12px; }
+  .management-unified-theme .floating-toolbar :is(.ant-input-affix-wrapper, .ant-picker) { max-width: 100%; }
+}
+
+/* 开单表格独立滚动；主要操作在窄屏换行，不推动整个工作区。 */
+.order-create-page .order-create-summary .ant-statistic-content { overflow-wrap: anywhere; }
+.order-create-actions { justify-content: flex-end; max-width: 100%; }
+@media (max-width: 767px) {
+  .order-create-page > .ant-card-body { padding: 16px; }
+  .order-create-actions { display: flex; width: 100%; gap: 12px !important; }
+  .order-create-actions > .ant-space-item { width: 100%; min-width: 0; }
+  .order-create-actions .ant-btn { width: 100%; height: auto; min-height: 44px; white-space: normal; }
+  .order-create-page .ant-alert { flex-wrap: wrap; }
+  .order-create-page .ant-alert-action { width: 100%; margin: 12px 0 0; }
+  .order-create-page .ant-alert-action > .ant-space { flex-wrap: wrap; }
+}
+
+.todo-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.todo-summary-grid .ant-card { min-width: 0; }
+.todo-summary-grid .metric-card-value { overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .todo-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 弹层渲染到 body，通过 ConfigProvider 标记后台日期控件，保留双月历和快捷范围。 */
+@media (max-width: 767px) {
+  .management-date-popup.ant-picker-dropdown {
+    position: fixed !important;
+    inset: auto 8px 8px !important;
+    width: auto;
+    min-width: 0 !important;
+  }
+  .management-date-popup.ant-picker-dropdown .ant-picker-range-arrow { display: none; }
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container {
+    width: 100%;
+    max-height: min(640px, calc(100vh - 32px));
+    max-height: min(640px, calc(100dvh - 32px));
+    overflow-y: auto;
+  }
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-panel-layout,
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-panels { flex-direction: column; }
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-panels { display: flex; }
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-presets { min-width: 0; max-width: none; }
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-presets ul { display: flex; flex-wrap: wrap; gap: 4px; height: auto; flex: none; border-inline-end: 0; }
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-presets ul li { margin: 0; padding: 6px 8px; }
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-panel,
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-date-panel,
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-content { width: 100%; }
+  .management-date-popup.ant-picker-dropdown .ant-picker-panel-container .ant-picker-footer { width: auto; min-width: 0; }
+}

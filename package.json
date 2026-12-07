@@ -1,0 +1,83 @@
+{
+  "name": "smartjxc-standard-system",
+  "version": "2.0.0",
+  "description": "SmartJXC 单机进销存桌面应用",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "build:permissions": "node server/scripts/build-permissions-runtime.mjs",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "build": "npm run build:client && npm run build:server",
+    "build:desktop:mac": "node scripts/build-desktop-mac.mjs",
+    "build:desktop:windows:native": "node scripts/build-desktop-windows-native.mjs",
+    "build:desktop:windows": "node scripts/build-desktop-windows.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "electron": "45.2.1",
+    "sqlite3": "6.0.1",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "axios": {
+      "follow-redirects": "1.16.2"
+    },
+    "exceljs": {
+      "tmp": "0.2.7",
+      "uuid": "11.1.1"
+    },
+    "exceljs@4.4.0": {
+      "uuid": "11.1.1"
+    },
+    "express": {
+      "body-parser": "1.20.9",
+      "path-to-regexp": "0.1.13"
+    },
+    "express-rate-limit": {
+      "ip-address": "10.7.4"
+    },
+    "form-data": "4.0.6",
+    "js-beautify": {
+      "js-cookie": "3.0.8"
+    },
+    "lodash": "4.18.1",
+    "moment": "2.31.0",
+    "lodash-es": "4.18.1",
+    "minimatch@3.1.5": {
+      "brace-expansion": "1.1.21"
+    },
+    "minimatch@5.1.9": {
+      "brace-expansion": "2.1.7"
+    },
+    "minimatch@9.0.9": {
+      "brace-expansion": "2.1.7"
+    },
+    "minimatch@10.2.5": {
+      "brace-expansion": "5.0.12"
+    },
+    "path-to-regexp": "8.4.2",
+    "qs": "6.16.1",
+    "proxy-addr": "2.0.8",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "sequelize": {
+      "uuid": "11.1.1"
+    },
+    "sequelize@6.37.8": {
+      "uuid": "11.1.1"
+    },
+    "tmp": "0.2.7",
+    "uuid": "11.1.1"
+  },
+  "license": "GPL-3.0-only"
+}

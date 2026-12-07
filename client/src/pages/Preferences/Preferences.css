@@ -1,0 +1,36 @@
+/* 偏好设置继承工作区主题，草稿、保存与恢复逻辑保持原样。 */
+.refined-module-preferences .preferences-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  max-width: 960px;
+  padding-top: 8px;
+}
+.refined-module-preferences .preferences-page-heading { margin-bottom: 0; }
+.preferences-page-heading h1 { letter-spacing: -.02em; }
+.preferences-page-heading p { line-height: 1.6; }
+.preferences-fields { display: flex; flex-direction: column; gap: 24px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.refined-module-preferences .preferences-group-card.ant-card { border: 1px solid var(--refined-line) !important; border-radius: var(--refined-radius) !important; background: var(--refined-bg); box-shadow: none !important; }
+.preferences-group-card > .ant-card-body { padding: 24px; }
+.preferences-group-card__header { margin-bottom: 20px; }
+.refined-module-preferences .preferences-group-card__title.ant-typography { margin: 0 0 6px; color: var(--refined-text); font-size: calc(15px * var(--app-font-scale, 1)); font-weight: 600; line-height: 1.5; }
+.preferences-group-card__header .ant-typography-secondary { display: block; font-size: calc(13px * var(--app-font-scale, 1)); line-height: 1.6; }
+.preferences-field { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: center; gap: 24px; padding: 18px 0; border-top: 1px solid var(--refined-line); }
+.preferences-field:last-child { padding-bottom: 0; }
+.preferences-field > span { color: var(--refined-text); font-size: calc(13px * var(--app-font-scale, 1)); line-height: 1.6; }
+.preferences-field small { display: block; margin-top: 4px; color: var(--refined-muted); font-size: calc(12px * var(--app-font-scale, 1)); }
+.preferences-field .ant-select { min-width: 0; width: 100%; }
+.preferences-field .ant-switch { justify-self: end; }
+.refined-module-preferences .preferences-note { margin-bottom: 0; font-size: calc(12px * var(--app-font-scale, 1)); line-height: 1.7; }
+.preferences-actions-bar { position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 18px 24px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.preferences-actions-bar > .ant-typography { font-size: calc(12px * var(--app-font-scale, 1)); }
+@media (max-width: 620px) {
+  .refined-module-preferences .preferences-shell,
+  .preferences-fields { gap: 18px; }
+  .preferences-group-card > .ant-card-body { padding: 20px 16px; }
+  .preferences-field { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 0; }
+  .preferences-field:has(.ant-switch) { grid-template-columns: minmax(0, 1fr) auto; }
+  .preferences-actions-bar { position: static; flex-direction: column; align-items: flex-start; padding: 16px; }
+  .preferences-actions-bar > .ant-space { gap: 8px !important; }
+}

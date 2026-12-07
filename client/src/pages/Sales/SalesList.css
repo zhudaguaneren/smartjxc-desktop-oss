@@ -1,0 +1,132 @@
+.refined-workspace.sales-workspace { padding: 4px 0 0; min-width: 0; max-width: 100%; }
+.sales-workspace .sales-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.sales-workspace .sales-heading h1 { letter-spacing: -.02em; }
+.sales-workspace .sales-heading p { line-height: 1.6; }
+.sales-workspace .sales-heading > .ant-btn { flex-shrink: 0; }
+
+.sales-workspace .sales-summary-section { margin-bottom: 14px; min-width: 0; }
+.sales-workspace .sales-summary-loading { padding: 16px 20px; color: var(--refined-muted); }
+.sales-workspace .sales-load-feedback { margin-bottom: 10px; }
+.sales-workspace .sales-list-feedback { margin-inline: 16px; }
+.sales-workspace .sales-summary {
+  margin-bottom: 0;
+  border: 1px solid var(--refined-line);
+  border-radius: var(--refined-radius);
+  background: var(--refined-bg);
+  overflow: hidden;
+}
+.sales-workspace .sales-summary > .ant-col:not(:last-child) { border-right: 1px solid var(--refined-line); }
+.refined-workspace.sales-workspace .sales-summary .management-metric {
+  --metric-ink: var(--refined-text);
+  --metric-tint: var(--refined-bg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  padding: 10px 16px;
+  gap: 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.sales-workspace .sales-summary .management-metric-heading > span:first-child {
+  color: var(--refined-muted);
+  font-weight: 400;
+}
+.sales-workspace .sales-summary .management-metric-icon {
+  grid-row: 1;
+  align-self: center;
+  width: auto;
+  height: auto;
+  color: var(--refined-muted);
+  background: transparent;
+  font-size: 16px;
+}
+.sales-workspace .sales-summary .management-metric-value {
+  grid-column: 1 / -1;
+  color: var(--refined-text);
+  font-size: calc(25px * var(--app-font-scale));
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  overflow-x: auto;
+}
+.sales-workspace .sales-summary .management-metric-note {
+  color: var(--refined-muted);
+  font-size: calc(12px * var(--app-font-scale));
+}
+.sales-workspace .management-table-panel {
+  border-color: var(--refined-line);
+  border-radius: var(--refined-radius);
+  box-shadow: none;
+}
+.sales-workspace .management-table-heading { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+.sales-workspace .management-table-heading h2 { font-weight: 600; }
+.sales-workspace .sales-view-actions .ant-btn {
+  height: 28px;
+  font-size: calc(12px * var(--app-font-scale, 1));
+  box-shadow: none;
+}
+.sales-workspace .sales-view-actions { max-width: 100%; }
+.sales-workspace .management-table-heading > div > span {
+  padding: 2px 7px;
+  background: var(--refined-canvas);
+  border-radius: 5px;
+}
+.sales-workspace .sales-filters {
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sales-workspace .management-filter-row { gap: 8px; padding-bottom: 10px; }
+.sales-workspace .management-filter-row .management-keyword { width: 240px; }
+.sales-workspace .management-actions-row { padding: 8px 0; border-top-color: var(--refined-line); }
+.sales-workspace .management-actions-row .ant-btn .anticon { font-size: 14px; }
+.sales-workspace .management-table { border-top: 1px solid var(--refined-line); }
+.refined-workspace.sales-workspace .management-table .ant-table-thead > tr > th { padding: 11px 14px !important; }
+.refined-workspace.sales-workspace .management-table .ant-table-tbody > tr > td { padding: 13px 14px !important; }
+.refined-workspace.sales-workspace .management-table-compact .ant-table-tbody > tr > td { padding: 7px 14px !important; }
+.sales-workspace .management-table .ant-table-cell .ant-btn-link { padding-inline: 0; }
+.sales-workspace .management-amount { font-family: inherit; font-weight: 600; white-space: nowrap; }
+.sales-workspace .management-table .ant-table-tbody > tr.ant-table-row-cancelled > td { color: var(--refined-muted) !important; }
+
+@media (min-width: 768px) and (max-width: 1360px) {
+  .sales-workspace .management-filter-row .management-keyword { width: 210px; }
+  .sales-workspace .management-filter-row .management-customer-filter,
+  .sales-workspace .management-filter-row .management-status-filter { width: 130px; }
+  .sales-workspace .management-filter-row .management-date-filter { width: 220px; }
+}
+@media (max-width: 991px) {
+  .sales-workspace .sales-summary > .ant-col:nth-child(2) { border-right: 0; }
+  .sales-workspace .sales-summary > .ant-col:nth-child(-n+2) { border-bottom: 1px solid var(--refined-line); }
+}
+@media (max-width: 620px) {
+  .sales-workspace .sales-heading { align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+  .sales-workspace .sales-summary-section { margin-bottom: 12px; }
+  .sales-workspace .sales-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(220px * var(--app-font-scale, 1))), 1fr));
+    gap: 1px;
+    background: var(--refined-line);
+  }
+  .refined-workspace.sales-workspace .sales-summary > .ant-col { width: auto; max-width: none; min-width: 0; border: 0; }
+  .refined-workspace.sales-workspace .sales-summary .management-metric { padding: 10px 12px; background: var(--refined-bg); }
+  .sales-workspace .sales-summary .management-metric-value { font-size: calc(22px * var(--app-font-scale)); }
+  .sales-workspace .management-table-heading { padding: 12px; }
+  .sales-workspace .sales-filters { padding: 0 12px; }
+  .sales-workspace .management-filter-row .management-keyword { width: 100%; }
+  .sales-workspace .management-filter-row .management-customer-filter,
+  .sales-workspace .management-filter-row .management-status-filter { width: calc(50% - 4px); }
+  .sales-workspace .management-filter-row .management-date-filter { width: 100%; }
+  .sales-workspace .management-table-heading .ant-segmented { max-width: 100%; }
+  .sales-workspace .sales-load-feedback { flex-wrap: wrap; }
+  .sales-workspace .sales-load-feedback .ant-alert-action { margin: 8px 0 0; }
+}

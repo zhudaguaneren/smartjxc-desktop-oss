@@ -1,0 +1,131 @@
+/* ============================
+   Architecture Section - 业务闭环样式
+   ============================ */
+
+.architecture-section {
+  padding: 8px 0;
+}
+
+.arch-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.arch-title {
+  margin: 0 0 4px !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+}
+
+.arch-subtitle {
+  display: block;
+  font-size: 13px;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.arch-divider {
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, #1890ff, #003a8c);
+  border-radius: 2px;
+  margin: 0 auto 12px;
+}
+
+.arch-desc {
+  display: block;
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.business-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.flow-pattern-sample {
+  display: none;
+}
+
+.flow-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.flow-card-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 14px;
+}
+
+.flow-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.flow-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6f4ff 0%, #f0f5ff 100%);
+  color: #003a8c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flow-arrow {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.flow-card-desc {
+  display: block;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .arch-header {
+    margin-bottom: 24px;
+  }
+
+  .arch-title {
+    font-size: 20px !important;
+  }
+
+  .business-flow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-path {
+    gap: 6px;
+  }
+
+  .flow-step {
+    width: 100%;
+    justify-content: flex-start;
+    border-radius: 12px;
+  }
+
+  .flow-arrow {
+    display: none;
+  }
+}

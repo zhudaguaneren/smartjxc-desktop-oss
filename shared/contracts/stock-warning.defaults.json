@@ -1,0 +1,7 @@
+{
+  "enableWarning": true,
+  "warningLevel1": 100,
+  "warningLevel2": 50,
+  "autoCreatePurchase": false,
+  "defaultPurchaseQty": 100
+}

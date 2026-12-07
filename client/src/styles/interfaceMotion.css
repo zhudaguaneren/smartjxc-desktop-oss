@@ -1,0 +1,26 @@
+.workspace-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+/* 系统减少动态效果设置的 CSS 降级；根标记由 useInterfaceMotion 同步。 */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-container *,
+  .dashboard-container *::before,
+  .dashboard-container *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .dashboard-kpi-card:hover,
+  .dashboard-metric-card:hover {
+    transform: none;
+  }
+}
+
+:root[data-reduce-motion='reduce'] .dashboard-kpi-card:hover,
+:root[data-reduce-motion='reduce'] .dashboard-metric-card:hover {
+  transform: none;
+}

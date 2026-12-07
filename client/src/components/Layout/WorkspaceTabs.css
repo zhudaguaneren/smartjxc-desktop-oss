@@ -1,0 +1,179 @@
+.sidebar-content-layout > .workspace-tabs {
+  min-width: 0;
+  overflow: visible;
+}
+
+.workspace-tabs.ant-tabs > .ant-tabs-nav {
+  position: sticky;
+  top: 64px;
+  z-index: 10;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 16px 0;
+  background: #f5f7fb;
+  border-bottom: 1px solid #dce4ee;
+}
+
+.workspace-tabs.ant-tabs > .ant-tabs-nav::before {
+  border: 0;
+}
+
+.workspace-tabs.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab {
+  margin: 0 4px 0 0;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: transparent;
+  color: #65748a;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.workspace-tabs.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab:hover {
+  background: #eaf0f8;
+  color: #164b91;
+}
+
+.workspace-tabs.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-active {
+  background: #fff;
+  border-color: #dce4ee;
+  box-shadow: inset 0 2px #164b91;
+}
+
+.workspace-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #164b91;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.workspace-tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 200px;
+  vertical-align: middle;
+}
+
+.workspace-tab-label > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  border-radius: 4px;
+  color: #65748a;
+  font-size: 18px;
+}
+
+.workspace-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-remove:hover {
+  color: #b54242;
+  background: #fcecec;
+}
+
+.workspace-tabs-actions {
+  display: flex;
+  gap: 4px;
+  padding: 0 0 6px 10px;
+  margin-left: 6px;
+  border-left: 1px solid #dce4ee;
+}
+
+.workspace-tabs-actions .ant-btn {
+  width: 30px;
+  height: 30px;
+  color: #65748a;
+}
+
+.workspace-tabs > .ant-tabs-nav :is(.ant-tabs-tab-btn, .ant-tabs-tab-remove, .ant-tabs-nav-more, .ant-btn):focus-visible {
+  outline: 2px solid #164b91;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.workspace-tabs-actions .ant-btn:active,
+.workspace-tabs > .ant-tabs-nav .ant-tabs-nav-more:active {
+  background: #dceafb;
+}
+
+.workspace-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-remove:active {
+  background: #f7dfdf;
+}
+
+.workspace-tab-page,
+.workspace-tabs > .ant-tabs-content-holder,
+.workspace-tabs > .ant-tabs-content-holder > .ant-tabs-content > .ant-tabs-tabpane {
+  min-width: 0;
+}
+
+/* 浮层挂在所属标签中，隐藏页的弹窗和下拉不会出现在其他页面。 */
+.workspace-tab-popups {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+:root[data-contrast-mode='high'] .workspace-tabs > .ant-tabs-nav {
+  border-color: #737373;
+}
+
+:root[data-contrast-mode='high'] .workspace-tabs > .ant-tabs-nav :is(.ant-tabs-tab, .ant-tabs-tab-remove, .ant-btn) {
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .workspace-tabs.ant-tabs > .ant-tabs-nav {
+    padding-inline: 8px;
+  }
+
+  .workspace-tab-label {
+    max-width: 132px;
+  }
+
+  .workspace-tabs-actions {
+    gap: 0;
+    padding-left: 4px;
+    margin-left: 0;
+  }
+}
+
+/* 窄屏与粗指针保留完整的触达面积，宽屏鼠标维持紧凑标签密度。 */
+@media (max-width: 768px), (pointer: coarse) {
+  .workspace-tabs.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab {
+    min-height: 44px;
+    padding-block: 0;
+  }
+
+  .workspace-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .workspace-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-remove,
+  .workspace-tabs-actions .ant-btn,
+  .workspace-tabs > .ant-tabs-nav .ant-tabs-nav-more {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .workspace-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-remove {
+    margin-right: -8px;
+    margin-left: 2px;
+  }
+
+  .workspace-tab-label { max-width: 112px; }
+}
+
+@media print {
+  .workspace-tabs > .ant-tabs-nav {
+    display: none;
+  }
+}

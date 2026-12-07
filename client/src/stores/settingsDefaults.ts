@@ -1,0 +1,1 @@
+export const DEFAULT_QUOTE_VALID_DAYS = 0;

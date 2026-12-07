@@ -1,0 +1,230 @@
+/* 统一的柔和色阶：业务语义由 tone 决定，布局沿用各工作台。 */
+.management-unified-theme {
+  --metric-ink: #163d70;
+  --metric-tint: #f2f7fe;
+  --metric-line: #d9e6f6;
+  --metric-icon-bg: #e4effd;
+  --metric-radius: 12px;
+}
+
+.management-unified-theme .management-metric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 14px;
+  row-gap: 12px;
+  padding: 22px 24px;
+  border-radius: var(--metric-radius);
+  border-color: var(--metric-line);
+  background: var(--metric-tint);
+  box-shadow: 0 2px 5px rgb(31 59 96 / 2%);
+  min-width: 0;
+}
+.management-unified-theme .management-metric-success {
+  --metric-ink: #286349; --metric-tint: #f2f9f5; --metric-line: #d6eadd; --metric-icon-bg: #e1f1e7;
+}
+.management-unified-theme .management-metric-teal {
+  --metric-ink: #126370; --metric-tint: #f0f9fa; --metric-line: #d2e9ec; --metric-icon-bg: #dcf1f3;
+}
+.management-unified-theme .management-metric-warning {
+  --metric-ink: #94600e; --metric-tint: #fffbf3; --metric-line: #f0e3c8; --metric-icon-bg: #fbefd7;
+}
+.management-unified-theme .management-metric-danger {
+  --metric-ink: #a5363c; --metric-tint: #fff6f6; --metric-line: #f0dadd; --metric-icon-bg: #fbe6e8;
+}
+.management-unified-theme .management-metric-accent {
+  --metric-ink: #536389; --metric-tint: #f5f6fb; --metric-line: #e0e4f0; --metric-icon-bg: #e9edf7;
+}
+.management-unified-theme .management-metric-heading { display: contents; }
+.management-unified-theme .management-metric-heading > span:first-child {
+  grid-column: 1; grid-row: 1; color: var(--metric-ink); font-size: calc(13px * var(--app-font-scale)); font-weight: 500;
+}
+.management-unified-theme .management-metric-icon {
+  grid-column: 2; grid-row: 1 / 4; align-self: center;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--metric-icon-bg); color: var(--metric-ink); font-size: 23px;
+}
+.management-unified-theme .management-metric-value {
+  grid-column: 1; grid-row: 2; align-self: center; margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: calc(clamp(22px, 1.65vw, 28px) * var(--app-font-scale));
+  font-weight: 650; line-height: 1.25; letter-spacing: -.5px;
+  color: var(--metric-ink); font-variant-numeric: tabular-nums;
+}
+.management-unified-theme .management-metric-note {
+  grid-column: 1; grid-row: 3; font-size: calc(12px * var(--app-font-scale)); line-height: 1.5;
+}
+.management-unified-theme .management-metric-action:hover { border-color: var(--metric-ink); }
+.management-unified-theme .management-metric-action[aria-pressed='true'] { border-color: var(--metric-ink); box-shadow: inset 0 0 0 1px var(--metric-ink); }
+
+/* 仅工具栏的辅助操作使用浅蓝；普通、危险、链接和图标按钮保留自己的语义。 */
+.management-unified-theme :is(.management-actions-row, .floating-toolbar) .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled) {
+  color: #164b91 !important; background: #f2f7fe; border-color: #cfdef2 !important;
+}
+.management-unified-theme .ant-btn:not(.ant-btn-circle):not(.ant-btn-round) { border-radius: 8px !important; }
+.management-unified-theme .ant-btn { font-weight: 500; transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms; }
+.management-unified-theme .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled) { box-shadow: 0 2px 4px rgb(22 75 145 / 12%) !important; }
+.management-unified-theme :is(.management-actions-row, .floating-toolbar) .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover { color: #123d76 !important; background: #e8f1fc; border-color: #94b6df !important; }
+.management-unified-theme .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):active { background: #123d76 !important; box-shadow: none !important; }
+.management-unified-theme :is(.management-actions-row, .floating-toolbar) .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):active { background: #dceafb; border-color: #164b91 !important; }
+.management-unified-theme .ant-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
+.management-unified-theme .management-actions-row .ant-btn .anticon { font-size: 16px; }
+
+/* 独立工作台的汇总卡共享相同的表面和数字排版。 */
+.ant-layout-content.management-unified-theme :is(.metric-card-gradient, .dashboard-metric-card, .ai-panel-kpi-card, .customers-statCard, .users-statCard, .categories-statCard, .database-summaryCard, .settings-hero-stat) {
+  border: 1px solid var(--metric-line) !important;
+  border-radius: var(--metric-radius) !important;
+  background: var(--metric-tint) !important;
+  box-shadow: 0 2px 5px rgb(31 59 96 / 2%) !important;
+}
+.management-unified-theme :is(.metric-card-value, .customers-statValue, .users-statValue, .categories-statValue, .database-summaryValue, .dashboard-metric-card__value) {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--metric-ink); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.4px;
+}
+.ant-layout-content.management-unified-theme .dashboard-kpi-card {
+  background: var(--kpi-soft) !important; border-color: var(--metric-line) !important;
+  border-radius: var(--metric-radius) !important; box-shadow: 0 2px 5px rgb(31 59 96 / 2%) !important;
+}
+.management-unified-theme .dashboard-kpi-card::before { display: none; }
+.management-unified-theme .dashboard-kpi-card:hover { transform: none; }
+.management-unified-theme .dashboard-kpi-card .dashboard-kpi-card__value { color: var(--kpi-accent); font-variant-numeric: tabular-nums; }
+.management-unified-theme .dashboard-kpi-card :is(.dashboard-kpi-card__label, .dashboard-kpi-card__caption, .dashboard-kpi-card__link) { color: var(--text-secondary); }
+.management-unified-theme .dashboard-kpi-card .dashboard-kpi-card__icon { color: var(--kpi-accent); background: var(--kpi-icon-bg); border-radius: 12px; box-shadow: none; }
+.management-unified-theme .dashboard-kpi-card .dashboard-kpi-card__footer { border-color: var(--metric-line); }
+.management-unified-theme .dashboard-kpi-card .dashboard-card-link:focus-visible::after { outline-color: var(--primary-color); }
+.management-unified-theme .metric-card-icon { box-shadow: none !important; color: var(--metric-ink) !important; background: var(--metric-icon-bg) !important; }
+
+/* 窄屏先给金额让位，保留图标与标签，不裁切金额。 */
+@media (max-width: 1200px) {
+  .management-unified-theme .management-metric { padding: 18px; gap: 10px; }
+  .management-unified-theme .management-metric-icon { width: 38px; height: 38px; font-size: 20px; }
+}
+@media (max-width: 620px) {
+  .management-unified-theme .management-metric { padding: 14px; column-gap: 6px; }
+  .management-unified-theme .management-metric-icon { grid-row: 1; width: 28px; height: 28px; border-radius: 8px; font-size: 16px; }
+  .management-unified-theme .management-metric-value { grid-column: 1 / -1; font-size: calc(21px * var(--app-font-scale)); }
+  .management-unified-theme .management-metric-note { grid-column: 1 / -1; }
+}
+:root[data-contrast-mode='high'] .management-unified-theme {
+  --metric-ink: #163d70; --metric-tint: #fff; --metric-line: #737373;
+}
+:root[data-contrast-mode='high'] .management-unified-theme .management-metric { --metric-tint: #fff; --metric-line: #737373; }
+:root[data-contrast-mode='high'] .management-unified-theme .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled) { border-color: #737373 !important; color: #163d70 !important; }
+:root[data-reduce-motion='reduce'] .management-unified-theme :is(.ant-btn, .management-metric),
+:root[data-reduce-motion='reduce'] .management-unified-theme .metric-card-gradient { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .management-unified-theme :is(.ant-btn, .management-metric, .metric-card-gradient) { transition: none !important; }
+}
+
+/* 四列统计区在普通笔记本宽度下，金额独占一行避免与图标争抢空间。 */
+@media (min-width: 621px) and (max-width: 1600px) {
+  .management-unified-theme .management-metric-icon { grid-row: 1; }
+  .management-unified-theme .management-metric-value,
+  .management-unified-theme .management-metric-note { grid-column: 1 / -1; }
+}
+.management-unified-theme .advance-delivery-metricIcon {
+  border-radius: 12px; box-shadow: none; background: var(--metric-icon-bg); color: var(--metric-ink);
+}
+.management-unified-theme .advance-delivery-metricIcon.is-warning { background: #fbefd7; color: #94600e; }
+.management-unified-theme .advance-delivery-metricIcon.is-success { background: #dcf1f3; color: #126370; }
+.ant-layout-content.management-unified-theme .status-card {
+  border-radius: 12px !important; background: var(--metric-tint) !important; box-shadow: none !important;
+}
+.management-unified-theme .status-card .status-card-icon { border-radius: 12px; box-shadow: none; }
+
+/* 报表中直接使用 Ant Design Statistic 的统计卡也纳入统一表面。 */
+.ant-layout-content.management-unified-theme .ant-card:has(> .ant-card-body > .ant-statistic) {
+  background: var(--metric-tint) !important; border-color: var(--metric-line) !important;
+  border-radius: 12px !important; box-shadow: 0 2px 5px rgb(31 59 96 / 2%) !important;
+}
+.management-unified-theme .ant-statistic .ant-statistic-content { font-variant-numeric: tabular-nums; font-weight: 650; letter-spacing: -.4px; }
+.management-unified-theme .ant-statistic-title .anticon { padding: 8px; background: var(--metric-icon-bg); border-radius: 9px; }
+.management-unified-theme .dashboard-kpi-card--blue .dashboard-trend-badge { color: #285b98; background: #e4effd; }
+
+/* 客户门户沿用同一套卡片工艺，保留客户侧的内容与导航。 */
+.customer-portal-kpiGrid .customer-portal-signalCard {
+  border: 1px solid #d9e6f6; border-radius: 12px; background: #f2f7fe; box-shadow: 0 2px 5px rgb(31 59 96 / 2%);
+}
+.customer-portal-kpiGrid .customer-portal-signalCard--attention { border-color: #f0e3c8; background: #fffbf3; }
+.customer-portal-kpiGrid .customer-portal-signalCard__icon { border-radius: 12px; background: #e4effd; color: #163d70; box-shadow: none; }
+.customer-portal-kpiGrid .customer-portal-signalCard--attention .customer-portal-signalCard__icon { background: #fbefd7; color: #94600e; }
+.customer-portal-kpiGrid .customer-portal-signalCard__value { font-variant-numeric: tabular-nums; font-weight: 650; }
+
+/* 兼容历史全局 important 规则，让危险与禁用态仍然准确表达含义。 */
+.management-unified-theme .ant-btn-default.ant-btn-dangerous:not(:disabled):not(.ant-btn-disabled) { color: var(--error-color) !important; border-color: var(--error-color) !important; }
+.management-unified-theme .ant-btn:is(:disabled, .ant-btn-disabled) {
+  color: #97a3b3 !important; background: #f3f5f8 !important; border-color: #e0e5ed !important; box-shadow: none !important;
+}
+
+/* 模块分段导航：仅作用于显式接入的一级页签，保留内层标签页结构。 */
+.ant-layout-content.management-unified-theme .management-section-tabs > .ant-tabs-nav {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px;
+  margin: 0 0 18px;
+  border: 1px solid #e1e8f2;
+  border-radius: 12px;
+  background: #eef3f9;
+}
+.management-unified-theme .management-section-tabs > .ant-tabs-nav::before { display: none; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-ink-bar { display: none; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab {
+  margin: 0;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: calc(14px * var(--app-font-scale));
+  line-height: 22px;
+  transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+}
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab + .ant-tabs-tab { margin-left: 4px; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab-btn { color: #65748a; text-shadow: none; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab-btn > span:not(.ant-space) { display: inline-flex; align-items: center; gap: 8px; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab .anticon { font-size: 16px; margin-right: 0; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab:not(.ant-tabs-tab-disabled):hover { background: #e5edf8; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab-active {
+  background: #fff;
+  border-color: #d3e1f3;
+  box-shadow: 0 1px 3px rgb(22 75 145 / 9%);
+}
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab-active .ant-tabs-tab-btn { color: #164b91 !important; font-weight: 600; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab-btn:focus-visible { outline: 2px solid #164b91; outline-offset: 3px; border-radius: 4px; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab-disabled { opacity: .45; cursor: not-allowed; }
+.management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-nav-more { border-radius: 8px; color: #164b91; }
+:root[data-contrast-mode='high'] .management-unified-theme .management-section-tabs > .ant-tabs-nav { border-color: #737373; }
+:root[data-contrast-mode='high'] .management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab-btn { color: #333; }
+:root[data-contrast-mode='high'] .management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab-active { border-color: #164b91; }
+:root[data-reduce-motion='reduce'] .management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab { transition: none; }
+}
+@media (max-width: 620px) {
+  .management-unified-theme .management-section-tabs > .ant-tabs-nav .ant-tabs-tab { padding: 7px 11px; }
+}
+
+/* 送货与先送货结算沿用销售列表的页面结构。 */
+.management-delivery-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.management-delivery-metrics.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.management-unified-theme .advance-delivery-unified { display: block; min-height: 0; }
+.management-unified-theme .advance-delivery-unified .management-filter-panel { margin-bottom: 0; }
+.management-unified-theme .advance-delivery-unified .advance-delivery-sectionToolbar {
+  flex-direction: column; align-items: stretch; gap: 14px; margin: 0; padding: 16px 18px;
+}
+.management-unified-theme .advance-delivery-unified .advance-delivery-sectionIntro { display: flex; flex-direction: column; gap: 4px; }
+.management-unified-theme .advance-delivery-unified .advance-delivery-sectionToolbar > .ant-space { justify-content: flex-start; }
+.management-unified-theme .advance-delivery-unified .advance-delivery-reconciliation { border-radius: 12px; box-shadow: none; }
+@media (max-width: 760px) {
+  .management-delivery-metrics, .management-delivery-metrics.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .management-unified-theme .advance-delivery-unified .management-filter-row > .ant-select { width: 100% !important; }
+  .management-unified-theme .advance-delivery-unified .advance-delivery-sectionToolbar { padding: 14px 12px; }
+}
+.management-unified-theme .advance-delivery-unified .advance-delivery-inlineForm { justify-content: flex-start; }
+.management-unified-theme .advance-delivery-unified .advance-delivery-reconciliation { container-type: inline-size; }
+@container (min-width: 700px) and (max-width: 1150px) {
+  .management-unified-theme .advance-delivery-unified .advance-delivery-reconciliationGrid { grid-template-columns: 1fr 1fr; }
+  .management-unified-theme .advance-delivery-unified .advance-delivery-profitVisual { grid-column: 1 / -1; border-top: 1px solid var(--management-border-soft); border-left: 0 !important; }
+}

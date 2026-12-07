@@ -1,0 +1,14 @@
+{
+  "name": "smartjxc-windows-build-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "仅用于 Windows x64 打包，不随客户端分发",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "electron-builder": "26.18.0"
+  },
+  "license": "GPL-3.0-only"
+}

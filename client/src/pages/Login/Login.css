@@ -1,0 +1,1559 @@
+/* 已确认登录方案；所有选择器和动画名称限定于员工登录页。 */
+.staff-login {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: #081a30;
+  background: #fff;
+  font-synthesis: none;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  --navy: #053778;
+  --cyan: #92def0;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.staff-login * {
+  box-sizing: border-box;
+}
+.staff-login {
+  margin: 0;
+}
+.staff-login button,
+.staff-login input {
+  font: inherit;
+}
+.staff-login button {
+  cursor: pointer;
+}
+.staff-login button:disabled {
+  cursor: default;
+}
+.staff-login button:focus-visible {
+  outline: 3px solid #69b9d4;
+  outline-offset: 5px;
+}
+.staff-login button {
+  -webkit-tap-highlight-color: transparent;
+}
+.staff-login button,
+.staff-login input {
+  touch-action: manipulation;
+}
+.staff-login.login-page {
+  display: grid;
+  grid-template-columns: 60.65% 39.35%;
+  min-height: 100svh;
+}
+.staff-login .brand-panel {
+  position: relative;
+  min-height: 720px;
+  isolation: isolate;
+  background: #071e33;
+  overflow: hidden;
+  color: #fff;
+}
+.staff-login .hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.staff-login .hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: staff-login-art-reveal 1.6s var(--ease) both;
+  transition: filter 1.2s ease;
+  user-select: none;
+  pointer-events: none;
+}
+.staff-login.is-focused .hero-art img {
+  filter: brightness(0.88) saturate(0.9);
+}
+.staff-login .brand-lockup {
+  position: absolute;
+  top: 5.5%;
+  left: 6.4%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.staff-login .brand-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: none;
+  object-position: -58px -59px;
+  border-radius: 12px;
+}
+.staff-login .brand-wordmark {
+  border-left: 1px solid #62798b;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+}
+.staff-login .brand-wordmark strong {
+  font-size: 27px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.staff-login .brand-wordmark span {
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: #bfceda;
+}
+.staff-login .hero-copy {
+  position: absolute;
+  left: 6.4%;
+  top: 19.7%;
+  animation-delay: 0.08s;
+}
+.staff-login .hero-copy h1 {
+  font-size: clamp(42px, 4.65vw, 72px);
+  letter-spacing: -1.8px;
+  line-height: 1.22;
+  font-weight: 650;
+  margin: 0;
+}
+.staff-login .hero-copy em {
+  font-style: normal;
+  color: var(--cyan);
+}
+.staff-login .hero-copy p {
+  font-size: clamp(15px, 1.6vw, 24px);
+  line-height: 1.75;
+  letter-spacing: 0.2px;
+  color: #d0dce6;
+  margin: 25px 0 0;
+}
+.staff-login .business-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.staff-login .business-node {
+  position: absolute;
+  transform: translate(-50%, 0);
+  background: none;
+  border: 0;
+  color: #eff7ff;
+  padding: 0;
+  text-align: center;
+  pointer-events: auto;
+  min-width: 85px;
+  min-height: 44px;
+}
+.staff-login .node-hitbox {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  height: 125px;
+  bottom: 30px;
+}
+.staff-login .node-name {
+  display: block;
+  font-size: clamp(16px, 1.5vw, 23px);
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition:
+    transform 0.5s var(--ease),
+    color 0.4s,
+    text-shadow 0.4s;
+}
+.staff-login .business-node:hover .node-name,
+.staff-login .business-node:focus-visible .node-name,
+.staff-login .business-node.selected .node-name {
+  color: #a8e9fc;
+  transform: translateY(-5px);
+  text-shadow: 0 0 20px #71dcff80;
+}
+.staff-login .flow-signal {
+  position: absolute;
+  color: #d1f8ff;
+  font-size: 11px;
+  filter: drop-shadow(0 0 8px #6bdeff) drop-shadow(0 0 2px #fff);
+  animation: staff-login-signal-travel 18s linear infinite;
+  transition: opacity 1s;
+  pointer-events: none;
+}
+.staff-login.is-focused .flow-signal {
+  opacity: 0.2;
+}
+.staff-login.motion-paused .flow-signal {
+  animation-play-state: paused;
+  opacity: 0;
+}
+.staff-login .hero-footer {
+  position: absolute;
+  left: 6.4%;
+  right: 6.4%;
+  bottom: 3.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9eb6c9;
+}
+.staff-login .motion-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: #aac1d1;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  padding: 8px;
+  transition: color 0.2s;
+}
+.staff-login .motion-control:hover {
+  color: white;
+}
+.staff-login .form-panel {
+  min-width: 0;
+  position: relative;
+  min-height: 720px;
+  background: #fefefe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 12.5%;
+}
+.staff-login .form-content {
+  width: 100%;
+  max-width: 440px;
+  animation-delay: 0.12s;
+}
+.staff-login .form-heading {
+  margin-bottom: 43px;
+}
+.staff-login .form-heading h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.9px;
+  margin: 0 0 9px;
+}
+.staff-login .form-heading p {
+  margin: 0;
+  font-size: clamp(15px, 1.45vw, 21px);
+  line-height: 1.6;
+  color: #7b8392;
+}
+.staff-login .login-button {
+  height: 60px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #043575;
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  box-shadow: 0 3px 8px #0b315910;
+  transition:
+    background 0.25s,
+    transform 0.35s var(--ease),
+    box-shadow 0.35s;
+  margin-top: 2px;
+  overflow: hidden;
+}
+.staff-login .login-button:hover:not(:disabled) {
+  background: #064887;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px #093f7926;
+}
+.staff-login .login-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.991);
+  box-shadow: 0 2px 7px #093f7910;
+}
+.staff-login .button-arrow {
+  position: absolute;
+  right: 24px;
+  font-size: 16px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--ease);
+}
+.staff-login .login-button:hover .button-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+.staff-login .login-button.loading {
+  background: #174875;
+  letter-spacing: 1px;
+}
+.staff-login .help-copy {
+  margin: 24px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #9098a6;
+  text-align: left;
+  white-space: normal;
+}
+.staff-login .help-copy button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #7d8b9b;
+  font-size: inherit;
+  transition: color 0.2s;
+}
+.staff-login .help-copy button:hover {
+  color: #1b638b;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.staff-login .enter {
+  animation: staff-login-enter 0.6s var(--ease) both;
+}
+@keyframes staff-login-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes staff-login-art-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (min-width: 1600px) {
+  .staff-login .form-panel {
+    padding-left: 14%;
+    padding-right: 14%;
+  }
+  .staff-login .form-heading {
+    margin-bottom: 50px;
+  }
+  .staff-login .hero-copy h1 {
+    font-size: 76px;
+  }
+}
+@media (max-width: 1250px) {
+  .staff-login .form-panel {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+  .staff-login .brand-wordmark strong {
+    font-size: 22px;
+  }
+  .staff-login .brand-wordmark span {
+    font-size: 8px;
+    letter-spacing: 4px;
+  }
+  .staff-login .brand-logo {
+    transform: scale(0.88);
+  }
+  .staff-login .brand-lockup {
+    gap: 10px;
+  }
+  .staff-login .form-heading {
+    margin-bottom: 32px;
+  }
+  .staff-login .login-button {
+    height: 52px;
+  }
+  .staff-login .hero-copy p {
+    line-height: 1.9;
+  }
+  .staff-login .form-panel {
+    padding-top: 85px;
+    padding-bottom: 85px;
+  }
+  .staff-login .help-copy {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .staff-login.login-page {
+    grid-template-columns: 53% 47%;
+  }
+  .staff-login .brand-wordmark strong {
+    font-size: 20px;
+  }
+  .staff-login .hero-copy h1 {
+    font-size: 38px;
+  }
+  .staff-login .hero-copy p {
+    font-size: 14px;
+  }
+  .staff-login .form-heading h2 {
+    font-size: 30px;
+  }
+  .staff-login .hero-footer > span {
+    display: none;
+  }
+  .staff-login .hero-footer {
+    justify-content: flex-end;
+  }
+  .staff-login .hero-art img {
+    object-fit: fill;
+  }
+  .staff-login .node-name {
+    font-size: 15px;
+  }
+}
+@media (max-height: 790px) and (min-width: 761px) {
+  .staff-login .brand-panel,
+  .staff-login .form-panel {
+    min-height: 650px;
+  }
+  .staff-login .brand-lockup {
+    top: 5%;
+  }
+  .staff-login .hero-copy {
+    top: 21%;
+  }
+  .staff-login .hero-copy h1 {
+    font-size: clamp(38px, 4vw, 62px);
+  }
+  .staff-login .hero-copy p {
+    font-size: clamp(14px, 1.35vw, 20px);
+    margin-top: 20px;
+  }
+  .staff-login .form-heading {
+    margin-bottom: 27px;
+  }
+  .staff-login .form-heading h2 {
+    font-size: 33px;
+  }
+  .staff-login .form-heading p {
+    font-size: 16px;
+  }
+  .staff-login .login-button {
+    height: 52px;
+  }
+  .staff-login .help-copy {
+    margin-top: 19px;
+  }
+  .staff-login .hero-art img {
+    object-fit: fill;
+  }
+}
+@media (max-width: 760px) {
+  .staff-login.login-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .staff-login .brand-panel {
+    min-height: 280px;
+    height: 280px;
+  }
+  .staff-login .brand-lockup {
+    top: 24px;
+    left: 25px;
+    gap: 8px;
+  }
+  .staff-login .brand-logo {
+    width: 52px;
+    height: 52px;
+    transform: scale(0.7);
+    transform-origin: left center;
+    margin-right: -12px;
+  }
+  .staff-login .brand-wordmark {
+    padding-left: 12px;
+  }
+  .staff-login .brand-wordmark strong {
+    font-size: 20px;
+  }
+  .staff-login .brand-wordmark span {
+    font-size: 7px;
+    letter-spacing: 4px;
+  }
+  .staff-login .hero-copy {
+    top: 113px;
+    left: 29px;
+  }
+  .staff-login .hero-copy h1 {
+    font-size: 35px;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+  }
+  .staff-login .hero-copy p {
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 13px;
+  }
+  .staff-login .hero-copy p br {
+    display: none;
+  }
+  .staff-login .hero-copy p {
+    max-width: 310px;
+  }
+  .staff-login .hero-art img {
+    object-position: center 20%;
+    opacity: 0.7;
+  }
+  .staff-login .business-scene,
+  .staff-login .hero-footer {
+    display: none;
+  }
+  .staff-login .form-panel {
+    padding: 47px 28px 72px;
+    min-height: 0;
+    display: block;
+  }
+  .staff-login .form-content {
+    max-width: 430px;
+    margin: auto;
+  }
+  .staff-login .form-heading {
+    margin-bottom: 29px;
+  }
+  .staff-login .form-heading h2 {
+    font-size: 28px;
+    letter-spacing: -0.6px;
+  }
+  .staff-login .form-heading p {
+    font-size: 14px;
+  }
+  .staff-login .login-button {
+    height: 52px;
+    font-size: 16px;
+  }
+  .staff-login .help-copy {
+    font-size: 11px;
+    text-align: center;
+  }
+  .staff-login .hero-copy {
+    animation-delay: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-login *,
+  .staff-login *::before,
+  .staff-login *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .staff-login .flow-signal {
+    display: none;
+  }
+}
+
+/* 以同一张插图的局部高光响应信号，不改变资产本身。 */
+.staff-login .hero-art .node-illumination {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: brightness(1.3) saturate(1.12);
+  animation: staff-login-node-illuminate 18s ease-in-out infinite;
+  animation-delay: var(--pulse-delay);
+  pointer-events: none;
+}
+.staff-login .illumination-0 {
+  clip-path: inset(59% 77% 29% 6%);
+}
+.staff-login .illumination-1 {
+  clip-path: inset(62% 55% 24% 28%);
+}
+.staff-login .illumination-2 {
+  clip-path: inset(62% 30% 24% 51%);
+}
+.staff-login .illumination-3 {
+  clip-path: inset(62% 3% 22% 76%);
+}
+.staff-login.motion-paused .node-illumination,
+.staff-login.is-focused .node-illumination {
+  animation-play-state: paused;
+  opacity: 0 !important;
+}
+@keyframes staff-login-node-illuminate {
+  0%,
+  18%,
+  31%,
+  100% {
+    opacity: 0;
+  }
+  24%,
+  26% {
+    opacity: 0.7;
+  }
+}
+@keyframes staff-login-signal-travel {
+  0%,
+  3% {
+    left: 14.5%;
+    top: 67.5%;
+    opacity: 0;
+  }
+  5% {
+    left: 18%;
+    top: 67.8%;
+    opacity: 0.8;
+  }
+  12% {
+    left: 23%;
+    top: 68.1%;
+  }
+  18% {
+    left: 27%;
+    top: 69.6%;
+  }
+  25% {
+    left: 32%;
+    top: 71.6%;
+  }
+  30% {
+    left: 37%;
+    top: 72.4%;
+  }
+  38% {
+    left: 45%;
+    top: 72%;
+  }
+  45% {
+    left: 49%;
+    top: 70.6%;
+  }
+  53% {
+    left: 55%;
+    top: 69.8%;
+  }
+  60% {
+    left: 62%;
+    top: 69.5%;
+  }
+  67% {
+    left: 69%;
+    top: 70.2%;
+  }
+  74% {
+    left: 76%;
+    top: 72%;
+  }
+  81% {
+    left: 83%;
+    top: 73%;
+    opacity: 0.8;
+  }
+  88%,
+  100% {
+    left: 86%;
+    top: 72.5%;
+    opacity: 0;
+  }
+}
+@media (min-width: 1251px) and (min-height: 791px) {
+  .staff-login .form-panel {
+    padding-right: 9.2%;
+  }
+  .staff-login .form-content {
+    max-width: 460px;
+    position: relative;
+    top: 15px;
+  }
+  .staff-login .form-heading h2 {
+    font-size: 46px;
+  }
+  .staff-login .login-button {
+    height: 66px;
+    font-size: 20px;
+  }
+  .staff-login .help-copy {
+    font-size: 14px;
+  }
+  .staff-login .hero-copy h1 {
+    font-weight: 700;
+  }
+}
+
+.staff-login .brand-wordmark span {
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+.staff-login .hero-copy p {
+  font-size: clamp(14px, 1.38vw, 21px);
+}
+@media (max-width: 760px) {
+  .staff-login .hero-copy h1 {
+    font-size: 34px;
+  }
+  .staff-login .hero-copy p {
+    font-size: 11px;
+    max-width: 330px;
+  }
+  .staff-login .brand-wordmark span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+/* 同步插图与交互层的原始纵横比，避免窄高窗口拉伸图标。 */
+@media (min-width: 761px) {
+  .staff-login .hero-art,
+  .staff-login .business-scene {
+    inset: auto 0 auto 0;
+    top: 50%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1156 / 1361;
+    transform: translateY(-50%);
+  }
+  .staff-login .hero-art img {
+    object-fit: contain;
+  }
+}
+@media (max-width: 760px) {
+  .staff-login .hero-art img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 130%;
+    height: auto;
+    min-height: 100%;
+    max-width: none;
+    object-fit: contain;
+    animation: none;
+  }
+  .staff-login .hero-art .node-illumination {
+    display: none;
+  }
+  .staff-login .hero-copy p br {
+    display: block;
+  }
+  .staff-login .hero-copy p {
+    max-width: 340px;
+    line-height: 1.8;
+    font-size: 10.5px;
+  }
+}
+
+/* 仅强调核心短语，缓慢呼应业务图中的浅金色信号。 */
+.staff-login .headline-accent {
+  color: #92def0;
+  animation: staff-login-headline-color 18s ease-in-out infinite;
+  text-shadow: 0 0 22px #7dd9ee00;
+  transition: text-shadow 0.7s ease;
+  cursor: default;
+}
+.staff-login .hero-copy h1:hover .headline-accent {
+  text-shadow: 0 0 22px #8cdaec45;
+}
+@keyframes staff-login-headline-color {
+  0%,
+  35%,
+  100% {
+    color: #92def0;
+  }
+  52%,
+  65% {
+    color: #efd391;
+  }
+  83% {
+    color: #b7e8ef;
+  }
+}
+.staff-login.motion-paused .headline-accent,
+.staff-login.is-focused .headline-accent {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-login .headline-accent {
+    animation: none !important;
+    transition: none !important;
+    color: #92def0;
+  }
+  .staff-login .hero-copy h1:hover .headline-accent {
+    text-shadow: none;
+  }
+}
+
+/* 精细图标的高光只做轻微提亮，避免遮盖纸张与金属细节。 */
+.staff-login .hero-art .node-illumination {
+  filter: brightness(1.12) saturate(1.06);
+}
+.staff-login .illumination-0 {
+  clip-path: inset(57% 77% 29% 6%);
+}
+.staff-login .illumination-1 {
+  clip-path: inset(60% 55% 24% 28%);
+}
+
+/* AI 接收业务信号，再把分析建议反馈给相应模块。 */
+.staff-login .ai-signal {
+  position: absolute;
+  font-size: 9px;
+  color: #dfb96d;
+  filter: drop-shadow(0 0 5px #e9b75c);
+  opacity: 0;
+  pointer-events: none;
+  animation-duration: 18s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transform: translate(-50%, -50%);
+}
+.staff-login .hero-art .ai-core-light,
+.staff-login .hero-art .ai-result-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  object-fit: contain;
+  filter: brightness(1.35) saturate(1.08);
+}
+.staff-login .hero-art .ai-core-light {
+  clip-path: ellipse(4.8% 3.5% at 49.5% 49.6%);
+  animation: staff-login-core-analyze 4.5s ease-in-out infinite;
+}
+.staff-login .hero-art .ai-result-light {
+  animation: staff-login-result-arrive 18s ease-in-out infinite;
+}
+.staff-login .result-0 {
+  clip-path: ellipse(3.3% 3% at 21% 56%);
+}
+.staff-login .result-1 {
+  clip-path: ellipse(3.3% 3% at 44.8% 60%);
+}
+.staff-login .result-2 {
+  clip-path: ellipse(3.3% 3% at 65.7% 60.1%);
+}
+.staff-login .result-3 {
+  clip-path: ellipse(3.3% 3% at 91.5% 60.6%);
+}
+.staff-login .hero-art .ai-result-light.result-active {
+  animation: none;
+  opacity: 0.9;
+}
+@keyframes staff-login-core-analyze {
+  0%,
+  30%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+  45%,
+  55% {
+    opacity: 0.8;
+  }
+}
+@keyframes staff-login-result-arrive {
+  0%,
+  16%,
+  29%,
+  100% {
+    opacity: 0;
+  }
+  22%,
+  24% {
+    opacity: 0.9;
+  }
+}
+.staff-login.motion-paused .ai-signal,
+.staff-login.motion-paused .ai-core-light,
+.staff-login.motion-paused .ai-result-light,
+.staff-login.is-focused .ai-signal,
+.staff-login.is-focused .ai-core-light,
+.staff-login.is-focused .ai-result-light {
+  animation-play-state: paused;
+  opacity: 0 !important;
+}
+@media (max-width: 760px) {
+  .staff-login .brand-panel {
+    height: 525px;
+    min-height: 525px;
+  }
+  .staff-login .hero-art,
+  .staff-login .business-scene {
+    display: block;
+    inset: auto 0 auto 0;
+    top: 110px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1156 / 1361;
+    transform: none;
+  }
+  .staff-login .hero-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    opacity: 1;
+  }
+  .staff-login .hero-art .node-illumination {
+    display: none;
+  }
+  .staff-login .node-name {
+    font-size: 13px;
+  }
+  .staff-login .business-node {
+    min-width: 60px;
+    min-height: 35px;
+  }
+  .staff-login .node-hitbox {
+    height: 65px;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+  }
+  .staff-login .hero-footer {
+    display: flex;
+    justify-content: flex-end;
+    bottom: 5px;
+    left: 16px;
+    right: 16px;
+  }
+  .staff-login .hero-footer > span {
+    display: none;
+  }
+  .staff-login .motion-control {
+    font-size: 10px;
+  }
+  .staff-login .ai-signal {
+    font-size: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-login .ai-signal,
+  .staff-login .hero-art .ai-core-light,
+  .staff-login .hero-art .ai-result-light {
+    display: none;
+  }
+}
+
+.staff-login .ai-signal-0 {
+  animation-name: staff-login-ai-exchange-0;
+}
+@keyframes staff-login-ai-exchange-0 {
+  0% {
+    left: 17.7%;
+    top: 59.4%;
+    color: #dfb96d;
+    opacity: 0;
+  }
+  2% {
+    left: 17.7%;
+    top: 59.4%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  4% {
+    left: 22.42%;
+    top: 57.404%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  6% {
+    left: 29.321%;
+    top: 55.932%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  8% {
+    left: 37.057%;
+    top: 54.743%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  10% {
+    left: 44.282%;
+    top: 53.593%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  12% {
+    left: 49.65%;
+    top: 52.24%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  14% {
+    left: 49.65%;
+    top: 52.24%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  16% {
+    left: 44.282%;
+    top: 53.593%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  18% {
+    left: 37.057%;
+    top: 54.743%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  20% {
+    left: 29.321%;
+    top: 55.932%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  22% {
+    left: 22.42%;
+    top: 57.404%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  24% {
+    left: 17.7%;
+    top: 59.4%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  26% {
+    left: 17.7%;
+    top: 59.4%;
+    color: #ffe3a8;
+    opacity: 0;
+  }
+  100% {
+    left: 17.7%;
+    top: 59.4%;
+    color: #ffe3a8;
+    opacity: 0;
+  }
+}
+
+.staff-login .ai-signal-1 {
+  animation-name: staff-login-ai-exchange-1;
+}
+@keyframes staff-login-ai-exchange-1 {
+  0% {
+    left: 38.15%;
+    top: 61.7%;
+    color: #dfb96d;
+    opacity: 0;
+  }
+  2% {
+    left: 38.15%;
+    top: 61.7%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  4% {
+    left: 39.898%;
+    top: 59.052%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  6% {
+    left: 42.522%;
+    top: 56.904%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  8% {
+    left: 45.422%;
+    top: 55.135%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  10% {
+    left: 47.998%;
+    top: 53.621%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  12% {
+    left: 49.65%;
+    top: 52.24%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  14% {
+    left: 49.65%;
+    top: 52.24%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  16% {
+    left: 47.998%;
+    top: 53.621%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  18% {
+    left: 45.422%;
+    top: 55.135%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  20% {
+    left: 42.522%;
+    top: 56.904%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  22% {
+    left: 39.898%;
+    top: 59.052%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  24% {
+    left: 38.15%;
+    top: 61.7%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  26% {
+    left: 38.15%;
+    top: 61.7%;
+    color: #ffe3a8;
+    opacity: 0;
+  }
+  100% {
+    left: 38.15%;
+    top: 61.7%;
+    color: #ffe3a8;
+    opacity: 0;
+  }
+}
+
+.staff-login .ai-signal-2 {
+  animation-name: staff-login-ai-exchange-2;
+}
+@keyframes staff-login-ai-exchange-2 {
+  0% {
+    left: 61.2%;
+    top: 61.7%;
+    color: #dfb96d;
+    opacity: 0;
+  }
+  2% {
+    left: 61.2%;
+    top: 61.7%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  4% {
+    left: 59.764%;
+    top: 59.1%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  6% {
+    left: 57.653%;
+    top: 57.048%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  8% {
+    left: 55.105%;
+    top: 55.351%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  10% {
+    left: 52.358%;
+    top: 53.813%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  12% {
+    left: 49.65%;
+    top: 52.24%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  14% {
+    left: 49.65%;
+    top: 52.24%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  16% {
+    left: 52.358%;
+    top: 53.813%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  18% {
+    left: 55.105%;
+    top: 55.351%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  20% {
+    left: 57.653%;
+    top: 57.048%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  22% {
+    left: 59.764%;
+    top: 59.1%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  24% {
+    left: 61.2%;
+    top: 61.7%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  26% {
+    left: 61.2%;
+    top: 61.7%;
+    color: #ffe3a8;
+    opacity: 0;
+  }
+  100% {
+    left: 61.2%;
+    top: 61.7%;
+    color: #ffe3a8;
+    opacity: 0;
+  }
+}
+
+.staff-login .ai-signal-3 {
+  animation-name: staff-login-ai-exchange-3;
+}
+@keyframes staff-login-ai-exchange-3 {
+  0% {
+    left: 86%;
+    top: 64%;
+    color: #dfb96d;
+    opacity: 0;
+  }
+  2% {
+    left: 86%;
+    top: 64%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  4% {
+    left: 79.853%;
+    top: 60.335%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  6% {
+    left: 72.586%;
+    top: 57.79%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  8% {
+    left: 64.756%;
+    top: 55.901%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  10% {
+    left: 56.925%;
+    top: 54.206%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  12% {
+    left: 49.65%;
+    top: 52.24%;
+    color: #dfb96d;
+    opacity: 0.95;
+  }
+  14% {
+    left: 49.65%;
+    top: 52.24%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  16% {
+    left: 56.925%;
+    top: 54.206%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  18% {
+    left: 64.756%;
+    top: 55.901%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  20% {
+    left: 72.586%;
+    top: 57.79%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  22% {
+    left: 79.853%;
+    top: 60.335%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  24% {
+    left: 86%;
+    top: 64%;
+    color: #ffe3a8;
+    opacity: 0.95;
+  }
+  26% {
+    left: 86%;
+    top: 64%;
+    color: #ffe3a8;
+    opacity: 0;
+  }
+  100% {
+    left: 86%;
+    top: 64%;
+    color: #ffe3a8;
+    opacity: 0;
+  }
+}
+
+/* 小屏幕保留协作场景，限制插图宽度并柔化顶部衔接。 */
+@media (max-width: 760px) {
+  .staff-login .brand-panel {
+    height: calc(110px + min(100vw, 500px) * 1.065);
+    min-height: 0;
+  }
+  .staff-login .hero-art,
+  .staff-login .business-scene {
+    width: min(100%, 500px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .staff-login .hero-art {
+    mask-image: linear-gradient(to bottom, transparent, #000 70px);
+  }
+}
+
+/* 裁切装饰溢出，但不允许聚焦控件滚动品牌区域。 */
+.staff-login .brand-panel {
+  overflow: clip;
+}
+
+/* 保留四个业务模块之间的原有流动链路，与 AI 协作并行。 */
+.staff-login .flow-signal {
+  font-size: 9px;
+  transform: translate(-50%, -50%);
+}
+.staff-login.is-focused .flow-signal {
+  animation-play-state: paused;
+  opacity: 0;
+}
+@media (max-width: 760px) {
+  .staff-login .flow-signal {
+    font-size: 6px;
+  }
+}
+
+/* 正式表单沿用 Ant Design 的校验与交互，尺寸对齐确认稿。 */
+.staff-login .ant-form-item {
+  margin-bottom: 30px;
+}
+.staff-login .ant-form-item .ant-form-item-label {
+  padding: 0 0 10px;
+}
+.staff-login .ant-form-item .ant-form-item-label > label {
+  font-size: 18px;
+  color: #243246;
+  font-weight: 500;
+  height: auto;
+}
+.staff-login .ant-input-affix-wrapper {
+  height: 64px;
+  padding: 0 15px;
+  border: 1px solid #d3d9e1;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: none;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.3s;
+}
+.staff-login .ant-input-affix-wrapper:hover {
+  border-color: #9eaebe;
+}
+.staff-login .ant-input-affix-wrapper-focused {
+  border-color: #3b83b0;
+  box-shadow:
+    0 0 0 4px #298ab00c,
+    0 4px 16px #102f4b05;
+}
+.staff-login .ant-input-affix-wrapper .ant-input {
+  font-size: 18px;
+  color: #162a43;
+  background: transparent;
+  padding-left: 9px;
+}
+.staff-login .ant-input::placeholder {
+  color: #a6afbd;
+}
+.staff-login .ant-input-prefix,
+.staff-login .ant-input-password-icon {
+  font-size: 21px;
+  color: #98a5b4;
+}
+.staff-login .ant-input-affix-wrapper-focused .ant-input-prefix {
+  color: #28668f;
+}
+.staff-login .login-button.ant-btn {
+  background: #043575;
+  color: #fff;
+  border-color: transparent;
+}
+.staff-login .login-button.ant-btn:hover:not(:disabled) {
+  background: #064887;
+  color: #fff;
+  border-color: transparent;
+}
+.staff-login .login-hints {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f5f7fa;
+  color: #667586;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.staff-login .login-hints p {
+  margin: 6px 0 0;
+}
+.staff-login .brand-wordmark {
+  min-width: 0;
+}
+.staff-login .brand-wordmark strong {
+  overflow-wrap: anywhere;
+}
+.staff-login .brand-lockup {
+  right: 6.4%;
+}
+@media (max-width: 1250px) {
+  .staff-login .ant-form-item {
+    margin-bottom: 29px;
+  }
+  .staff-login .ant-form-item .ant-form-item-label > label {
+    font-size: 14px;
+  }
+  .staff-login .ant-input-affix-wrapper {
+    height: 50px;
+    padding: 0 12px;
+  }
+  .staff-login .ant-input-affix-wrapper .ant-input {
+    font-size: 14px;
+  }
+  .staff-login .ant-input-prefix,
+  .staff-login .ant-input-password-icon {
+    font-size: 18px;
+  }
+}
+@media (max-height: 790px) and (min-width: 761px) {
+  .staff-login .ant-form-item {
+    margin-bottom: 25px;
+  }
+  .staff-login .ant-input-affix-wrapper {
+    height: 49px;
+  }
+  .staff-login .ant-form-item .ant-form-item-label > label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .staff-login .ant-form-item {
+    margin-bottom: 27px;
+  }
+  .staff-login .ant-input-affix-wrapper {
+    height: 51px;
+  }
+  .staff-login .ant-input-affix-wrapper .ant-input {
+    font-size: 16px;
+  }
+  .staff-login .form-panel {
+    padding-bottom: 48px;
+  }
+}
+
+/* 宽屏固定表单区域的最大宽度，避免白色区域随屏幕无限扩张。 */
+@media (min-width: 1001px) {
+  .staff-login.login-page {
+    grid-template-columns: minmax(0, 1fr) min(39.35vw, 640px);
+  }
+}
+/* 加宽品牌区域后仍将业务模块锚定在首屏内。 */
+@media (min-width: 1800px) {
+  .staff-login .hero-art,
+  .staff-login .business-scene {
+    top: 88%;
+    transform: translateY(-75%);
+  }
+}
+
+/* 入场结束后释放背景图的变换图层。 */
+.staff-login .hero-art > img:first-child {
+  animation-fill-mode: backwards;
+}
+
+/* 背景与业务场景分开缩放，图标不再随宽屏无限放大。 */
+.staff-login .hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.staff-login .hero-art {
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 39%,
+      #000 47%,
+      #000 78%,
+      transparent 91%
+    ),
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+@media (min-width: 761px) {
+  .staff-login .hero-art,
+  .staff-login .business-scene {
+    width: min(88%, 1000px);
+    left: 50%;
+    right: auto;
+    top: 82%;
+    transform: translate(-50%, -75%);
+  }
+  .staff-login .business-node .node-name {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .staff-login .hero-art {
+    mask-image:
+      linear-gradient(
+        to bottom,
+        transparent 39%,
+        #000 47%,
+        #000 78%,
+        transparent 91%
+      ),
+      linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+}

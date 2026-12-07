@@ -1,0 +1,170 @@
+/* 送货工作区与经营页面共用白灰、石墨和蓝色操作令牌。 */
+.refined-module-deliveries .delivery-workspace { padding-top: 8px; }
+.delivery-workspace .delivery-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.delivery-heading > .ant-btn { flex-shrink: 0; }
+.delivery-heading h1 { letter-spacing: -.02em; }
+.delivery-heading p { line-height: 1.6; }
+
+.refined-module-deliveries .delivery-summary {
+  gap: 0;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid var(--refined-line);
+  border-radius: var(--refined-radius);
+  background: var(--refined-bg);
+}
+.refined-module-deliveries .delivery-summary .management-metric {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.refined-module-deliveries .delivery-summary .management-metric + .management-metric {
+  border-left: 1px solid var(--refined-line);
+}
+.delivery-register {
+  min-width: 0;
+  border: 1px solid var(--refined-line);
+  border-radius: var(--refined-radius);
+  background: var(--refined-bg);
+}
+.refined-module-deliveries .delivery-register .delivery-filters {
+  margin: 0;
+  padding: 18px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--refined-line);
+  border-radius: var(--refined-radius) var(--refined-radius) 0 0;
+}
+.refined-module-deliveries .delivery-register .management-table-panel {
+  border: 0;
+  border-radius: 0 0 var(--refined-radius) var(--refined-radius);
+}
+
+.management-unified-theme .refined-module-deliveries :is(.delivery-detail-page, .delivery-create-page).ant-card {
+  border: 0 !important;
+  background: transparent;
+}
+.refined-module-deliveries :is(.delivery-detail-page, .delivery-create-page) > .ant-card-head {
+  padding: 4px 0 22px;
+  border: 0;
+  border-bottom: 0 !important;
+  background: transparent;
+}
+.delivery-detail-page > .ant-card-head > .ant-card-head-wrapper {
+  align-items: flex-start;
+  gap: 20px;
+}
+.delivery-page-title { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.delivery-page-title .delivery-back { flex-shrink: 0; margin-left: -8px; color: var(--refined-muted); }
+.delivery-page-identity { min-width: 0; }
+.delivery-page-identity h1 {
+  margin: 0;
+  color: var(--refined-text);
+  font-size: calc(22px * var(--app-font-scale, 1));
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+}
+.delivery-page-identity p {
+  margin: 6px 0 0;
+  color: var(--refined-muted);
+  font-size: calc(13px * var(--app-font-scale, 1));
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.delivery-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.delivery-title-row .ant-tag { margin-inline-end: 0; }
+.delivery-detail-actions { justify-content: flex-end; max-width: 100%; }
+.refined-module-deliveries :is(.delivery-detail-page, .delivery-create-page) > .ant-card-body { padding: 0; }
+.delivery-detail-information,
+.delivery-detail-items,
+.delivery-create-page .ant-form {
+  min-width: 0;
+  border: 1px solid var(--refined-line);
+  border-radius: var(--refined-radius);
+  background: var(--refined-bg);
+}
+.delivery-detail-information { margin-bottom: 20px; padding: 20px 24px 4px; }
+.refined-module-deliveries :is(.delivery-detail-page, .delivery-create-page) h2 {
+  margin: 0 0 20px;
+  color: var(--refined-text);
+  font-size: calc(15px * var(--app-font-scale, 1));
+  font-weight: 600;
+  line-height: 1.5;
+}
+.delivery-detail-information .ant-descriptions-item-label {
+  padding-bottom: 5px;
+  color: var(--refined-muted);
+  font-size: calc(12px * var(--app-font-scale, 1));
+}
+.delivery-detail-information .ant-descriptions-item-content { padding-bottom: 18px; color: var(--refined-text); }
+.delivery-detail-information .ant-descriptions-row > td { padding-bottom: 0; }
+.delivery-detail-information .ant-btn-link { height: auto; padding: 0; white-space: normal; text-align: left; }
+.delivery-section-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 20px 24px; }
+.refined-module-deliveries .delivery-section-heading h2 { margin: 0; }
+.delivery-section-heading > span {
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--refined-muted);
+  background: var(--refined-canvas);
+  font-size: calc(12px * var(--app-font-scale, 1));
+}
+.delivery-detail-items > .ant-table-wrapper { padding: 0 24px 20px; }
+.delivery-detail-items .ant-table-summary > tr > td {
+  padding-block: 16px;
+  background: var(--refined-canvas);
+  border-top: 1px solid var(--refined-line);
+}
+.delivery-create-source,
+.delivery-create-destination,
+.delivery-create-items { min-width: 0; padding: 24px; }
+.delivery-create-source { padding-bottom: 4px; }
+.delivery-create-destination { padding-bottom: 4px; }
+.delivery-create-destination,
+.delivery-create-items,
+.delivery-create-actions { border-top: 1px solid var(--refined-line); }
+.refined-module-deliveries .delivery-source-customer {
+  margin-bottom: 20px;
+  border-color: var(--refined-line);
+  background: var(--refined-canvas);
+}
+.delivery-source-loading { padding-bottom: 20px; color: var(--refined-muted); }
+.delivery-create-source > .ant-alert { margin-bottom: 20px; }
+.delivery-create-actions { display: flex; justify-content: flex-end; padding: 18px 24px; }
+.delivery-create-items .ant-table { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 991px) {
+  .refined-module-deliveries .delivery-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .refined-module-deliveries .delivery-summary .management-metric:nth-child(3) { border-left: 0; }
+  .refined-module-deliveries .delivery-summary .management-metric:nth-child(n + 3) { border-top: 1px solid var(--refined-line); }
+  .delivery-detail-page > .ant-card-head > .ant-card-head-wrapper { flex-wrap: wrap; gap: 16px; }
+  .delivery-detail-page > .ant-card-head .ant-card-head-title { flex-basis: 100%; }
+  .delivery-detail-page > .ant-card-head .ant-card-extra { margin-inline-start: 0; }
+  .delivery-detail-actions { justify-content: flex-start; }
+}
+@media (max-width: 620px) {
+  .delivery-workspace .delivery-heading { flex-wrap: wrap; align-items: flex-start; }
+  .refined-module-deliveries .delivery-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 18px; }
+  .refined-module-deliveries .delivery-register .delivery-filters { padding: 16px 12px; }
+  .delivery-page-identity h1 { font-size: calc(20px * var(--app-font-scale, 1)); }
+  .delivery-page-title { flex-wrap: wrap; gap: 8px; }
+  .delivery-page-identity { flex-basis: 100%; }
+  .delivery-detail-actions .ant-btn,
+  .delivery-page-title .delivery-back,
+  .delivery-create-actions .ant-btn { min-height: 40px; }
+  .delivery-detail-information { margin-bottom: 16px; padding: 16px 16px 0; }
+  .delivery-section-heading { padding: 16px; }
+  .delivery-detail-items > .ant-table-wrapper { padding: 0 16px 16px; }
+  .delivery-create-source,
+  .delivery-create-destination,
+  .delivery-create-items { padding: 16px; }
+  .delivery-create-source,
+  .delivery-create-destination { padding-bottom: 0; }
+  .delivery-create-actions { padding: 16px; }
+}

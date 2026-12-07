@@ -1,0 +1,103 @@
+/* 销售录单、报表与对账的局部表面，不影响已经精修的列表和详情。 */
+.refined-module-sales :is(.sales-create-page, .sales-report-page).ant-card { border: 0 !important; background: transparent; box-shadow: none !important; }
+.refined-module-sales :is(.sales-create-page, .sales-report-page) > .ant-card-head { min-height: 0; padding: 8px 0 24px; border-bottom: 0 !important; background: transparent; }
+.refined-module-sales :is(.sales-create-page, .sales-report-page) > .ant-card-body { padding: 0; }
+.refined-module-sales .sales-create-page > .ant-card-head .management-page-heading { margin-bottom: 0; }
+.sales-secondary-heading { display: flex; align-items: center; gap: 12px; }
+.sales-secondary-heading h1 { margin: 0; color: var(--refined-text); font-size: calc(22px * var(--app-font-scale, 1)); font-weight: 600; line-height: 1.45; letter-spacing: -.02em; }
+.sales-secondary-heading .ant-btn { flex-shrink: 0; }
+.refined-module-sales :is(.sales-create-page, .sales-report-page) .ant-card-head-title { white-space: normal; overflow-wrap: anywhere; }
+.sales-create-basics,
+.sales-create-items { min-width: 0; padding: 24px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.sales-create-basics { margin-bottom: 24px; }
+.sales-create-basics h2,
+.sales-create-items h2 { margin: 0 0 20px; color: var(--refined-text); font-size: calc(15px * var(--app-font-scale, 1)); font-weight: 600; line-height: 1.5; }
+.sales-create-basics > .ant-form { margin-bottom: 0 !important; }
+.sales-create-basics .ant-form-item { margin-bottom: 18px; }
+.sales-create-basics .ant-form-item-label > label { font-size: calc(13px * var(--app-font-scale, 1)); color: var(--refined-muted) !important; }
+.refined-module-sales .sales-create-page .order-create-summary { padding: 0 0 20px; background: transparent; border-bottom: 1px solid var(--refined-line); }
+.refined-module-sales .sales-create-page .order-create-summary .ant-statistic-title { color: var(--refined-muted) !important; font-size: calc(12px * var(--app-font-scale, 1)) !important; }
+.refined-module-sales .sales-create-page .order-create-summary .ant-statistic-content { color: var(--refined-text) !important; font-size: calc(22px * var(--app-font-scale, 1)) !important; font-weight: 600; }
+.refined-module-sales .sales-create-page .ant-alert-info { border-color: var(--refined-line); background: #f7f9fc; }
+.sales-create-footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--refined-line); text-align: right; }
+.sales-create-footer > .ant-space { justify-content: flex-end; gap: 12px !important; max-width: 100%; }
+.sales-create-footer .ant-btn { max-width: 100%; white-space: normal; height: auto; min-height: 40px; }
+.sales-create-footer .ant-space-item { max-width: 100%; }
+.sales-create-page .ant-table { font-variant-numeric: tabular-nums; }
+.sales-create-page .ant-table-container { border-radius: 6px; }
+
+.sales-report-page > .ant-card-head > .ant-card-head-wrapper { align-items: flex-start; flex-wrap: wrap; gap: 20px; }
+.sales-report-page > .ant-card-head .ant-card-extra { width: 100%; margin-inline-start: 0; }
+.sales-report-filters { gap: 8px !important; }
+.sales-report-filters .ant-space-item { max-width: 100%; }
+.sales-report-summary,
+.sales-reconciliation-summary { margin-bottom: 24px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); overflow: hidden; }
+:is(.sales-report-summary, .sales-reconciliation-summary) > .ant-col + .ant-col { border-left: 1px solid var(--refined-line); }
+.management-unified-theme .refined-module-sales :is(.sales-report-summary, .sales-reconciliation-summary) .ant-card { height: 100%; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+:is(.sales-report-summary, .sales-reconciliation-summary) .ant-card-body { padding: 20px 22px; }
+.refined-module-sales :is(.sales-report-summary, .sales-reconciliation-summary) .ant-statistic-title { margin-bottom: 10px; color: var(--refined-muted) !important; font-size: calc(13px * var(--app-font-scale, 1)) !important; }
+.refined-module-sales :is(.sales-report-summary, .sales-reconciliation-summary) .ant-statistic-title .anticon { color: var(--refined-muted) !important; }
+.refined-module-sales :is(.sales-report-summary, .sales-reconciliation-summary) .ant-statistic-content { color: var(--refined-text) !important; font-size: calc(25px * var(--app-font-scale, 1)) !important; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; letter-spacing: -.02em; }
+.refined-module-sales :is(.sales-report-summary, .sales-reconciliation-summary) .ant-statistic-content-prefix,
+.refined-module-sales :is(.sales-report-summary, .sales-reconciliation-summary) .ant-statistic-content-suffix { font-size: calc(15px * var(--app-font-scale, 1)); font-weight: 400; }
+.sales-report-receive-rate { font-size: calc(12px * var(--app-font-scale, 1)); }
+.sales-report-page .ant-empty { padding: 40px 12px !important; }
+.sales-report-page .ant-card-head { font-size: calc(15px * var(--app-font-scale, 1)); }
+.sales-report-page .ant-card-head-wrapper { flex-wrap: wrap; gap: 12px; }
+.sales-report-page .ant-table { font-variant-numeric: tabular-nums; }
+.sales-report-rankings > .ant-col { min-width: 0; }
+
+.sales-reconciliation-page { min-width: 0; padding-top: 8px; }
+.sales-reconciliation-filters { margin-bottom: 24px; }
+.sales-reconciliation-filters > .ant-card-body { padding: 18px 20px; }
+.sales-reconciliation-toolbar { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: 14px !important; }
+.sales-reconciliation-toolbar h2 { margin: 0; color: var(--refined-text); font-size: calc(14px * var(--app-font-scale, 1)); line-height: 1.5; font-weight: 600; }
+.sales-reconciliation-toolbar > .ant-space-item { max-width: 100%; }
+.sales-reconciliation-filter-controls { gap: 8px !important; }
+.sales-reconciliation-filter-controls .ant-space-item { max-width: 100%; }
+.sales-reconciliation-preview { padding: 24px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.sales-reconciliation-snapshot { margin-bottom: 24px; }
+.sales-reconciliation-snapshot h2.ant-typography { margin: 0 0 12px; font-size: calc(18px * var(--app-font-scale, 1)); font-weight: 600; }
+.sales-reconciliation-snapshot > .ant-typography { font-size: calc(13px * var(--app-font-scale, 1)); }
+.sales-reconciliation-snapshot .ant-typography-secondary { display: inline-block; margin-top: 5px; }
+.sales-reconciliation-preview .ant-table { font-variant-numeric: tabular-nums; }
+.sales-reconciliation-signatures { display: flex; flex-wrap: wrap; gap: 20px 32px; justify-content: space-between; margin-top: 32px; color: var(--refined-muted); }
+.sales-reconciliation-empty { padding: 48px 20px; border: 1px solid var(--refined-line); border-radius: var(--refined-radius); background: var(--refined-bg); }
+.sales-reconciliation-table > .ant-card-body { padding: 0; }
+.sales-reconciliation-table .ant-pagination { margin-inline: 20px; }
+
+.sales-secondary-dialog { --primary-color: #4263a5; --primary-hover: #36558e; --text-primary: #25272c; --text-secondary: #666b75; --border-light: #e7e9ed; }
+.sales-secondary-dialog .ant-modal-content { border-radius: 10px !important; }
+.sales-secondary-dialog .ant-modal-title { font-size: calc(16px * var(--app-font-scale, 1)); }
+.sales-secondary-dialog .ant-alert-info { background: #f7f9fc; border-color: var(--border-light); }
+.sales-secondary-dialog .ant-btn-primary { box-shadow: none !important; }
+:root[data-contrast-mode='high'] .sales-secondary-dialog { --text-primary: #111; --text-secondary: #333; --border-light: #737373; }
+
+@media (max-width: 1199px) {
+  :is(.sales-report-summary, .sales-reconciliation-summary) > .ant-col:nth-child(3) { border-left: 0; }
+  :is(.sales-report-summary, .sales-reconciliation-summary) > .ant-col:nth-child(n + 3) { border-top: 1px solid var(--refined-line); }
+}
+@media (max-width: 620px) {
+  .sales-secondary-heading { align-items: flex-start; flex-wrap: wrap; }
+  .sales-secondary-heading h1 { font-size: calc(20px * var(--app-font-scale, 1)); }
+  .sales-create-basics,
+  .sales-create-items,
+  .sales-reconciliation-preview { padding: 20px 16px; }
+  .sales-create-page .ant-alert { flex-wrap: wrap; }
+  .sales-create-page .ant-alert-action { width: 100%; margin: 12px 0 0; }
+  .sales-report-filters .ant-picker { max-width: 100%; }
+  .sales-report-page .ant-card-body { padding: 16px; }
+  .refined-module-sales .sales-report-page > .ant-card-body { padding: 0; }
+  .sales-report-page .ant-card-head { padding-inline: 16px; }
+  .refined-module-sales .sales-report-page > .ant-card-head { padding-inline: 0; }
+  .sales-report-page .ant-card-extra { margin-inline-start: 0; }
+  .sales-reconciliation-filters > .ant-card-body { padding: 16px; }
+  .sales-reconciliation-filter-controls .ant-select { width: 100% !important; }
+  .sales-reconciliation-filter-controls .ant-picker { width: 100%; }
+  .sales-reconciliation-filter-controls > .ant-space-item:has(.ant-select, .ant-picker) { width: 100%; }
+  .sales-reconciliation-table .ant-pagination { margin-inline: 12px; }
+}
+@media (max-width: 575px) {
+  :is(.sales-report-summary, .sales-reconciliation-summary) > .ant-col + .ant-col { border-left: 0; border-top: 1px solid var(--refined-line); }
+  .refined-module-sales :is(.sales-report-summary, .sales-reconciliation-summary) .ant-statistic-content { font-size: calc(22px * var(--app-font-scale, 1)) !important; }
+}
