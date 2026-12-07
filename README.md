@@ -1,8 +1,66 @@
 # SmartJXC 单机版
 
-SmartJXC 是面向小型企业的离线进销存桌面应用。可以从报价、采购和销售单据跟踪送货、库存和收付款，也可以盘点、对账、打印和备份。Electron 提供桌面窗口，业务服务监听本机回环地址，SQLite 保存业务数据，首次启动时设置管理员。
+SmartJXC 是一款离线进销存桌面软件，适合在一台电脑上管理进货、销售、送货和往来账款的小店或小型企业。日常业务由一名管理员操作，数据保存在本机 SQLite 数据库。下载桌面程序即可使用，无需另外安装 Node.js、MySQL 或 Docker。
 
-## 编译源码
+## 下载桌面程序
+
+当前版本为 **2.0.1**。Windows 日常使用可选安装版，需要免安装启动时可选便携版。
+
+| 平台 | 下载 | 使用方式 |
+| --- | --- | --- |
+| Windows 10/11 x64 | [下载安装版 EXE][win-setup] | 双击运行安装向导，可为当前用户选择安装目录。 |
+| Windows 10/11 x64 | [下载便携版 EXE][win-portable] | 双击即可运行。业务数据仍保存在当前 Windows 用户的数据目录。 |
+| macOS · Apple 芯片（M 系列） | [下载应用 ZIP][mac-arm] | 解压后将 **SmartJXC 单机版.app** 拖入“应用程序”。 |
+
+Windows 两个版本均未签名，已完成交叉构建和解包核验，真机安装与升级仍待验证。Mac 版使用本地签名，未经 Apple 公证，已实际验证首次设密、商品写入和重启读回。源码、文件校验值和版本说明见 [v2.0.1 发布页][release]。
+
+## 界面预览
+
+![商品管理界面，列出商品成本、销售价、当前库存和预警库存](media/product-list.png)
+
+图中使用演示数据。索引标签贴剩余 8 盒，低于设定的 25 盒预警库存，列表会直接标红，方便决定下一次补货。
+
+## 能办理哪些业务
+
+| 业务 | 可以做什么 |
+| --- | --- |
+| 商品和往来单位 | 建立商品分类、商品、客户和供应商档案，开单时直接选取。 |
+| 采购和入库 | 保存采购草稿，到货后确认入库，让采购数量进入库存。 |
+| 报价和销售 | 给客户开报价单，客户确认后转为销售单，沿用商品明细，减少重复录入。 |
+| 送货和出库 | 普通销售按单确认出库。分批送货可以逐批开送货单，按每批确认送达的数量扣减库存。 |
+| 库存管理 | 查库存流水和预警，盘点实物数量，通过库存调整处理差异。 |
+| 收付款和对账 | 按客户或供应商查看应收、应付及预收预付，登记实际收付款，核对往来余额。 |
+| 报表和打印 | 查看销售、采购和库存情况，打印业务单据。工作台可查看销售额、当月采购及库存预警。 |
+
+例如，客户订购 20 箱商品，约定先送 12 箱、再送 8 箱。可以将客户已确认的报价转为销售单，选择分批送货，分别开两张送货单。每批送达后确认对应数量，收到货款时再到财务管理登记收款。这样可以分别查到货送了多少、库存扣了多少、客户还欠多少。
+
+## 第一次使用
+
+1. 打开程序，在“首次设置管理员密码”页面设置密码，再用固定账号 `admin` 登录。
+2. 在“主数据”中建立商品、客户和供应商档案。录入商品时填写计量单位和价格，便于后续开单。
+3. 先录一张实际业务单据。例如，采购到货后确认入库，再到“库存管理”核对数量和库存流水。
+4. 打开“备份与恢复”创建完整备份，验证后将备份下载到另一处保存。此页面还支持单独备份基础资料或业务数据。
+
+## 数据保存在哪里
+
+| 系统 | 默认数据目录 |
+| --- | --- |
+| Windows | `%APPDATA%\SmartJXC` |
+| macOS | `~/Library/Application Support/SmartJXC` |
+
+业务库文件名为 `business.sqlite`。Windows 安装版和便携版在同一系统用户下共用这份数据。换电脑时，可从原电脑导出完整备份，再到新电脑的“备份与恢复”页面导入、校验并恢复。恢复前先备份目标电脑已有的数据，按页面提示输入管理员密码确认。
+
+[win-setup]: https://github.com/zhudaguaneren/smartjxc-desktop-oss/releases/download/v2.0.1/SmartJXC-2.0.1-x64-setup.exe
+[win-portable]: https://github.com/zhudaguaneren/smartjxc-desktop-oss/releases/download/v2.0.1/SmartJXC-2.0.1-x64-portable.exe
+[mac-arm]: https://github.com/zhudaguaneren/smartjxc-desktop-oss/releases/download/v2.0.1/SmartJXC-2.0.1-mac-arm64.zip
+[release]: https://github.com/zhudaguaneren/smartjxc-desktop-oss/releases/tag/v2.0.1
+
+## 从源码构建
+
+<details>
+<summary>查看工具链、编译和桌面打包命令</summary>
+
+### 编译前后端
 
 在仓库根目录使用 Node.js 24.x 和 npm 安装锁文件中的依赖。
 
@@ -13,7 +71,7 @@ npm run build
 
 编译成功后，前端和后端各自在自己的 `dist` 目录生成产物。要运行完整桌面应用，还需要为 Electron 构建 SQLite 原生模块。
 
-## 在 Apple Silicon Mac 构建桌面应用
+### 在 Apple Silicon Mac 构建桌面应用
 
 原生构建需要一个已提交且没有待提交修改的 Git 工作区。从 ZIP 获取源码时，请先在解压后的源码目录初始化 Git 并提交源码。原生构建脚本校验工具链和输入文件。当前规格为 Node.js 24.18.0、npm 11.16.0、Python 3.14.2、Apple Clang 21.0.0 和 macOS SDK 27.2。以下命令在仓库根目录的同一个终端执行，输出写入本次新建的目录。确认 `python3` 指向上述 Python 版本。
 
@@ -44,7 +102,7 @@ open "$INPUT/mac/SmartJXC 单机版.app"
 
 打包时会复用本机已安装的对应版本 Electron。首次缺少桌面运行文件时会调用 Electron 自带的安装程序下载。本地 macOS 构建使用 ad-hoc 签名。桌面启动后按界面提示创建本地业务库，并妥善保管自己生成的业务备份。
 
-## Windows x64 打包
+### Windows x64 打包
 
 仓库提供 Apple Silicon Mac 到 Windows x64 的交叉构建脚本，目标为安装版和便携版。沿用上面的 SQLite 压缩包、Node 头文件和 `INPUT` 目录，另外下载 LLVM-MinGW 和 Electron 导入库。脚本会校验输入摘要。安装、升级和数据恢复需在目标 Windows 机器上验证。
 
@@ -61,6 +119,8 @@ npm run build:desktop:windows:native -- \
   --output "$INPUT/windows-native"
 npm run build:desktop:windows -- --native-artifact "$INPUT/windows-native" --output "$INPUT/windows"
 ```
+
+</details>
 
 ## 许可证
 
