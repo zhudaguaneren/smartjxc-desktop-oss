@@ -6,11 +6,29 @@
 
 [下载 Windows 安装版][win-setup] · [下载 Windows 便携版][win-portable] · [下载 Mac 版][mac-arm] · [查看版本说明和校验文件][release]
 
-## 界面预览
+## 看一笔分批送货怎么记
+
+![SmartJXC 实际操作，从创建分批销售单到核对客户应收](media/split-delivery-preview.webp)
+
+[下载 38 秒高清演示（MP4）](https://github.com/zhudaguaneren/smartjxc-desktop-oss/releases/download/v2.0.1/SmartJXC-2.0.1-demo.mp4)
+
+演示在空账本中录制，商品、客户和金额均为虚构。复印纸起初有 40 箱，客户订 20 箱，每箱 120 元。
+
+| 操作 | 剩余库存 | 该客户应收余额 |
+| --- | ---: | ---: |
+| [首批 12 箱确认送达](media/first-delivery.png)，余下 8 箱待送 | [28 箱](media/stock-ledger.png) | 0 元（这笔分批销售尚未全部送达） |
+| 末批 8 箱确认送达，订单完成 | 20 箱 | 2,400 元 |
+| 登记收款 1,000 元后查看[客户对账单](media/customer-statement.png) | 20 箱 | 1,400 元 |
+
+<details>
+<summary>查看商品列表和低库存预警</summary>
+
 
 ![商品管理界面，列出商品成本、销售价、当前库存和预警库存](media/product-list.png)
 
 图中使用演示数据。索引标签贴剩余 8 包，低于设定的 25 包预警库存，列表会直接标红，方便决定下一次补货。
+
+</details>
 
 ## 下载桌面程序
 
