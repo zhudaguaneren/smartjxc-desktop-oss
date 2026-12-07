@@ -27,4 +27,4 @@
 - 批发开单时，哪一步需要重复输入？核账时，能否从销售单找回已收和欠款？写下一处最希望改进的地方。
 - 如附截图，只截本次虚构单据或提示，遮住 Windows 用户名。反馈中请省略密码、真实客户信息和业务备份文件。
 
-愿意公开分享结果，可以填写 [GitHub Issues](https://github.com/zhudaguaneren/smartjxc-desktop-oss/issues/new)。
+愿意公开分享结果，可以填写 [首次试用反馈帖](https://github.com/zhudaguaneren/smartjxc-desktop-oss/issues/1)。
